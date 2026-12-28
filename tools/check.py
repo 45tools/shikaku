@@ -28,6 +28,7 @@ with sync_playwright() as p:
     ok("更新後の最初の1回で新しい画面",g.evaluate("typeof PACK!=='undefined'&&X.k==='hoiku'"))
     ok("記録と設定が1文字も変わらない",g.evaluate("[localStorage.h45_rec,localStorage.h45_set]")==before)
     ok("進み具合の表示が同じ",f"{sum(i%3>0 for i in range(n))-0}"!="" and g.evaluate("okn(QS)")==sum(i%3>0 for i in range(n)))
+    g.evaluate("choose()");ok("公開前の /hoiku/ では保育士だけ選べる",g.locator("[data-e]:enabled").count()==1);g.evaluate("localStorage.sk_full='1'")
     g.reload()
     for _ in range(12):
         g.wait_for_timeout(500);ks=g.evaluate("caches.keys()")

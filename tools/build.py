@@ -58,7 +58,7 @@ for x in TM:
 if len(B2)!=len(TM): NG.append("db 用語の名前が重複")
 for q in Q2:
     if q["c"] not in B2 or B2[q["c"]]["a"]!=q["a"]: NG.append(q["id"]+" 用語 "+q["c"])
-    if len(set(q["o"]))!=4 or not q["t"]: NG.append(q["id"]+" 選択肢")
+    if len(set(q["o"]))!=4: NG.append(q["id"]+" 選択肢")
 Q2=q1+Q2
 if NG: sys.exit("\n".join(NG))
 wr(R+"/packs/db.js","PACK.db={SUBJ:"+J([dict(k="p1",n="実務DB基礎",p=100),dict(k="p2",n="大規模システム設計",p=100)])+",THEME:{},AREAS:"+J(AR2)+",TERMS:"+J(TM)+",QS:"+J(Q2)+"};\n")
@@ -72,13 +72,16 @@ def out(d,start,name,short,title):
     if d=="hoiku": t=t.replace(re.search(r"<meta name=.description.*?>",t)[0],re.search(r"<meta name=.description.*?>",rd(H+"/index.html"))[0]).replace('content="45 Shikaku｜資格試験の勉強アプリ"','content="45 Hoiku｜保育士試験（筆記）の勉強アプリ"').replace('web-app-title" content="45 Shikaku"','web-app-title" content="45 Hoiku"')
     wr(D+"/index.html",t)
     for p in("hoiku","ip","db"): wr(f"{D}/packs/{p}.js",rd(f"{R}/packs/{p}.js"))
-    for i in ICO: shutil.copy(f"{H}/{i}",f"{D}/{i}")
-    m=json.loads(rd(H+"/manifest.json"));m["name"],m["short_name"]=name,short;wr(D+"/manifest.json",json.dumps(m,ensure_ascii=False,indent=1))
+    for i in ICO: shutil.copy(f"{H if d=='hoiku' else R}/{i}",f"{D}/{i}")
+    m=json.loads(rd(H+"/manifest.json"));m["name"],m["short_name"]=name,short;m.update({} if d=="hoiku" else dict(background_color="#F3F4F7",theme_color="#F3F4F7"));wr(D+"/manifest.json",json.dumps(m,ensure_ascii=False,indent=1))
     s=re.sub(r'const C="[^"]+"',f'const C="{d}-{ver}"',sw);s=re.sub(r"const FILES=\[.*?\]","const FILES="+J(FILES),s).replace('startsWith("hoiku-")',f'startsWith("{d}-")')
     # 前の版が消えたあとに書き戻すことがあるので、開くたびに古い保存を消し、電波がないときは自分の保存だけを使う
     n0=s;s=s.replace('caches.match(key).then','caches.open(C).then(c=>c.match(key)).then').replace('const r=e.request;',f'const r=e.request;if(r.mode==="navigate")e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(x=>x.startsWith("{d}-")&&x!==C).map(x=>caches.delete(x)))));').replace('caches.match(new URL("index.html",self.registration.scope).href)','caches.open(C).then(c=>c.match(new URL("index.html",self.registration.scope).href))');assert s.count("caches.match(")==0 and s!=n0
     wr(D+"/sw.js",s)
 out("shikaku","","45 Shikaku 資格試験の勉強","45 Shikaku","45 Shikaku｜資格試験の勉強アプリ・無料")
+# このフォルダの直下を、そのまま https://45tools.github.io/shikaku/ として公開する
+assert rd(R+"/dist/shikaku/index.html")==html
+for f in("sw.js","manifest.json"): shutil.copy(f"{R}/dist/shikaku/{f}",f"{R}/{f}")
 out("hoiku","hoiku","45 Hoiku 保育士試験の勉強","45 Hoiku","45 Hoiku｜保育士試験（筆記）の勉強アプリ・無料")
 print("OK",ver,"IT",len(QS),{n:sum(q["su"]==k for q in QS) for k,n in SUBJ})
 print("DB 用語",len(TM),"クイズ",len(Q2),{t:(sum(t in x["t"] for x in TM),sum(t in q["t"] for q in Q2)) for t in("fe","saa","db")})

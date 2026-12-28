@@ -1,0 +1,22 @@
+{
+ "name": "45 Shikaku 資格試験の勉強",
+ "short_name": "45 Shikaku",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F3F4F7",
+ "theme_color": "#F3F4F7",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

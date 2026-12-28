@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja" data-start="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="資格試験の無料の勉強アプリ。保育士試験（筆記）とITパスポート。広告なし・登録なし。">
+<meta property="og:title" content="45 Shikaku｜資格試験の勉強アプリ">
+<meta property="og:description" content="1画面1問、スクロールなし。子育てに役立つひとことつき。無料・広告なし・登録なし。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://45tools.github.io/shikaku/"><meta property="og:image" content="https://45tools.github.io/shikaku/icon-512.png">
+<meta name="theme-color" content="#F3F7F4" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#121815" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="45 Shikaku">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>45 Shikaku</title>
+<style>
+:root{--bg:#F3F7F4;--panel:#fff;--ink:#1F2B26;--muted:#56665E;--line:#D5E1DA;--soft:#E6F0E9;--ac:#1F7A56;--acink:#fff;--ok:#1B7F4B;--okbg:#E1F4E9;--ng:#B9372C;--ngbg:#FBE9E7;--gold:#E0A021;--tip:#FFF4D9;--tipink:#5B4300;--sky:#D8EEF6;--hill:#BFE0C2;--road:#F7E7C3}
+@media(prefers-color-scheme:dark){:root{--bg:#121815;--panel:#1B2420;--ink:#ECF3EF;--muted:#A3B5AB;--line:#30403A;--soft:#24312B;--ac:#5CC596;--acink:#0E1713;--ok:#6AD49B;--okbg:#1A3527;--ng:#FF8C80;--ngbg:#3B211F;--gold:#F0BE55;--tip:#3A3016;--tipink:#FFE3A1;--sky:#1C3440;--hill:#24432F;--road:#4A4029;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.6 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{height:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column;padding:0 14px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:46px;gap:8px;flex:none}
+h1{font-size:18px;margin:0;line-height:1.3}h2{font-size:15px;margin:0}
+.link{background:none;border:0;min-height:44px;padding:0 6px;color:var(--ac);font-weight:700;white-space:nowrap}
+.sm{font-size:12.5px;color:var(--muted);line-height:1.5}
+.big{display:block;width:100%;min-height:54px;border:0;border-radius:15px;background:var(--ac);color:var(--acink);font-weight:800;font-size:18px;padding:8px 14px;flex:none;line-height:1.3}
+.big small{display:block;font-size:12.5px;font-weight:600}
+.sub{min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);font-weight:700;padding:6px 10px;line-height:1.35}
+.sub span{display:block;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:none}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:4px 0 10px}
+.grow{flex:1;min-height:0}
+.nav{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--line);margin:0 -14px;background:var(--panel)}
+.nav button{background:none;border:0;min-height:52px;font-size:12px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 0}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nav [aria-current]{color:var(--ac)}
+.meter{position:relative;height:8px;border-radius:8px;background:var(--soft);overflow:hidden}.meter i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--gold)}.meter i.p{background:var(--ac)}.meter u{position:absolute;left:60%;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
+/* ホーム */
+.sum{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 12px;flex:none;text-align:left;width:100%}
+.ring{width:62px;height:62px;transform:none}.ring text{font-weight:800;font-size:15px;fill:var(--ink)}
+.sum b{font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.scene{width:100%;height:100%;display:block;border-radius:16px}
+.say{flex:none;text-align:center;font-weight:700;font-size:14px;line-height:1.4}
+/* 島・テーマ・分野 */
+.isl{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px}
+.isl button{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;letter-spacing:-.02em;line-height:1.3;min-height:0;overflow:hidden}
+.isl svg{width:52px;flex:0 1 52px;min-height:26px;background:var(--sky);border-radius:14px;padding:5px;margin-bottom:4px}.isl .meter{width:78%;height:6px;margin-top:4px}.isl button.off{opacity:.45}
+.list{display:grid;gap:8px;grid-auto-rows:minmax(0,1fr)}
+.card{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px 13px;overflow:hidden}
+.card div:first-child{display:flex;justify-content:space-between;gap:8px;font-weight:700;line-height:1.35}.card .meter{margin-top:5px;flex:none}
+.list.c2{grid-template-columns:1fr 1fr}.c2 .card{padding:4px 10px;font-size:13.5px}
+.card.th{flex-direction:row;align-items:center;gap:12px;justify-content:flex-start}.card.th>svg{width:44px;height:44px;flex:none;background:var(--sky);border-radius:12px;padding:4px}.card.th>div{flex:1;display:block!important;font-weight:700}
+/* 問題 */
+.bar{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;flex:none}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.fit{flex:1;min-height:0;overflow:hidden;font-size:18px;line-height:1.6}.fit.scr{overflow-y:auto}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--soft);border-radius:8px;padding:1px 8px;margin:0 5px 4px 0}
+.q{font-weight:700;font-size:1em;margin:.2em 0 .6em}.q mark{background:var(--soft);color:inherit;border-bottom:2px solid var(--ac);padding:0 .3em}
+.os{display:grid;gap:.45em}
+.o{display:flex;gap:8px;align-items:center;width:100%;min-height:44px;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:13px;padding:.35em .75em;font-weight:600;font-size:.92em;line-height:1.45;opacity:1!important}
+.o.sel{border-color:var(--ac);background:var(--soft)}
+.ox{display:grid;grid-template-columns:1fr 46px 46px;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:.35em .4em .35em .7em;font-size:.88em;line-height:1.45}
+.ox button{height:46px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);font-size:21px;font-weight:800;padding:0;line-height:1}.ox button[aria-pressed=true]{background:var(--ac);color:var(--acink);border-color:var(--ac)}
+.v{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.15em;margin-bottom:.3em}.v svg{width:1.7em;height:1.7em;flex:none}
+.box{border-radius:13px;padding:.5em .75em;margin:.5em 0;background:var(--panel);border:1px solid var(--line);font-size:.92em}.box.r{background:var(--okbg);border-color:var(--ok)}.box.w{background:var(--ngbg);border-color:var(--ng)}.box.t{background:var(--tip);color:var(--tipink);border-color:transparent}
+.box b.l{display:block;font-size:12px;line-height:1.5}
+.ok{color:var(--ok)}.ng{color:var(--ng)}.src{font-size:.82em;color:var(--muted)}
+.score{text-align:center}.score b{font-size:52px;line-height:1.1;font-variant-numeric:tabular-nums}
+/* 記録・設定 */
+.rows{display:grid;grid-auto-rows:minmax(0,1fr);gap:3px}.rr{display:grid;grid-template-columns:8.6em 1fr 3em;gap:8px;align-items:center;font-size:13px;font-weight:600;line-height:1.2}.rr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;flex:none}.cal span{height:22px;border-radius:7px;background:var(--soft);font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--muted)}.cal .on{background:var(--gold);color:#2B1F00;font-weight:800}.cal .td{outline:2px solid var(--ac)}
+label.f{display:grid;gap:3px;font-size:13px;font-weight:700}select,input{font:inherit;font-size:16px;color:inherit;background:var(--panel);border:1.5px solid var(--line);border-radius:11px;min-height:44px;padding:4px 10px;width:100%;min-width:0}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.chips button{min-height:44px;border-radius:11px;border:1.5px solid var(--line);background:var(--panel);font-size:12px;font-weight:700;padding:2px;line-height:1.25}.chips [aria-pressed=true]{background:var(--soft);border-color:var(--ac)}.chips [aria-pressed=false]{opacity:.6;text-decoration:line-through}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:12px;font-weight:700;font-size:14px;max-width:88vw;z-index:9;text-align:center}
+a{color:var(--ac);display:inline-block}p{margin:.4em 0}
+.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}}.hop{animation:hop .9s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-5px)}}
+.pet{position:fixed;top:-20px;width:11px;height:15px;border-radius:60% 0;background:#F2A7B8;animation:fall 2.4s linear forwards;pointer-events:none;z-index:8}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.pop,.hop{animation:none}.pet{display:none}.bar i{transition:none}}
+@media(max-width:340px){.card{font-size:14px;padding:3px 11px}.sub{font-size:14px;letter-spacing:-.03em}.sm{font-size:11.5px}}
+@media(max-height:600px){.big{min-height:48px}.sub{min-height:46px}.ring{width:52px;height:52px}.top{min-height:44px}.body{gap:7px;padding-bottom:7px}.nav button{min-height:46px}}
+@media(max-height:430px){html,body{overflow:auto;height:auto}#app{height:auto;min-height:100vh}.fit{overflow:visible}.scn{height:170px;flex:none}.isl,.list,.rows{grid-auto-rows:auto}.isl button{min-height:92px}.card{min-height:54px}}
+.isl.one{grid-template-columns:1fr}
+.isl.one button{font-size:16px}
+.o b{flex:none;color:var(--ac)}
+</style>
+</head>
+<body><main id="app"></main>
+<script>const PACK={}</script><script src="packs/hoiku.js"></script><script src="packs/ip.js"></script>
+<script>
+"use strict";
+const APP_VER="2026.12.27-1",URL_="https://45tools.github.io/shikaku/",SUPPORT="https://ofuse.me/45tools",START=document.documentElement.dataset.start;
+// 試験ごとの設定。KEY・SKEY（端末の保存名）は公開後に変えない。保育士は 45 Hoiku と同じ保存名なので、記録がそのまま続く
+const EXAM={
+hoiku:{title:"45 Hoiku",sub:"保育士試験・筆記",name:"保育士試験",note:"筆記9科目・297問",KEY:"h45_rec",SKEY:"h45_set",app:"45hoiku",def:"r9a",line:"合格ライン",site:"https://www.hoyokyo.or.jp/exam/",
+ EXAMS:{"r9a":{n:"令和9年 前期",d:"2027-04-17",t:"4月17日（土）・18日（日）",ap:["2027-01-07T10:00","2027-01-27T17:00"],at:"1月7日10時〜27日17時"},"r9b":{n:"令和9年 後期",d:"2027-10-23",t:"10月23日（土）・24日（日）"}},
+ about:n=>`<p>保育士試験の筆記9科目を、1画面1問で勉強するアプリです。${n}問入っています。無料・広告なし・登録なしで、記録はこの端末の中だけに残ります。</p><p>問題は過去問ではなく、法令や公的な指針、広く認められた学説をもとに作り、1問ずつ根拠を付けています。法令は2026年4月1日時点の内容です。問題と解説はAIを使って作り、根拠と照らし合わせています。まちがいに気づいたら、noteのコメントで教えてください。</p><p>「ひとこと」は一般的な目安です。体調やアレルギーの心配は、医師や専門機関に相談してください。</p>`,past:"https://www.hoyokyo.or.jp/exam/pasttest/past-test.html"},
+ip:{title:"45 Shikaku",sub:"ITパスポート",name:"ITパスポート試験",note:"2027年4月からの新しい範囲",KEY:"ip45_rec",SKEY:"ip45_set",app:"45shikaku-ip",def:"none",line:"合格の目安",site:"https://www.ipa.go.jp/shiken/kubun/ip.html",EXAMS:{},
+ about:n=>`<p>ITパスポート試験を、1画面1問で勉強するアプリです。${n}問入っています。無料・広告なし・登録なしで、記録はこの端末の中だけに残ります。</p><p>問題は、IPA（情報処理推進機構）が公表している過去問題とサンプル問題です。2027年4月からの新しい出題範囲（シラバス案 Ver.2.0.2）に合うものを選び、出典を1問ずつ書いています。解説はAIを使って独自に作ったもので、IPAの解説ではありません。まちがいに気づいたら、noteのコメントで教えてください。</p><p>合格の基準は、総合600点以上（1,000点満点）と、分野ごとの300点以上です。このアプリの％は、正解した割合の目安です。</p>`,past:"https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/questions.html"}};
+const SOON=[["危険物取扱者 甲種","準備中"],["中国語の試験","準備中"]];
+let X,KEY,SKEY,EXAMS,SUBJ,THEME,AREAS,QS,BY,AR,SU,rec,set,warned=false;
+const GAP=[1,3,7,14];   // まちがえた問題を次に出すまでの日数
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const day=d=>{const t=d||new Date();return Math.round(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5)};
+const ymd=s=>{const[y,m,d]=s.split("-").map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==="object"&&!Array.isArray(v)?v:d}catch(e){return d}};
+// 記録 {問題ID:{n:回数, ok:最後に正解したか, st:復習の段階(-1=復習なし), due:次に出す日, last}}
+function pick(k){X=EXAM[k];X.k=k;({KEY,SKEY,EXAMS}=X);({SUBJ,THEME,AREAS,QS}=PACK[k]);BY=Object.fromEntries(QS.map(q=>[q.id,q]));AR=Object.fromEntries(AREAS.map(a=>[a.k,a]));SU=Object.fromEntries(SUBJ.map(s=>[s.k,s]));
+  rec=load(KEY,{});set=Object.assign({exam:X.def,date:"",off:[],time:"20:30",days:{}},load(SKEY,{}));try{localStorage.setItem("sk_cur",k)}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rec));localStorage.setItem(SKEY,JSON.stringify(set))}catch(e){if(!warned){warned=true;toast("この端末に記録を保存できません（プライベートモードなど）")}}badge()};
+function mark(id,ok){const r=rec[id]||{n:0,ok:0,st:-1,due:0},t=day();
+  if(!ok){r.st=0;r.due=t+GAP[0]}
+  else if(r.st>=0&&r.due<=t){r.st++;if(r.st>=GAP.length){r.st=-1;r.due=0}else r.due=t+GAP[r.st]}
+  r.n++;r.ok=ok?1:0;r.last=t;rec[id]=r;set.days[t]=(set.days[t]||0)+1;save()}
+const use=q=>!set.off.includes(q.su),act=()=>QS.filter(use);
+const due=()=>act().filter(q=>rec[q.id]&&rec[q.id].st>=0&&rec[q.id].due<=day()).sort((a,b)=>rec[a.id].due-rec[b.id].due);
+const wait=()=>act().filter(q=>rec[q.id]&&rec[q.id].st>=0).length;
+// 復習→まだの問題→前に解いた問題（古い順）
+function mix(qs,n){const D=new Set(due().map(q=>q.id)),d=qs.filter(q=>D.has(q.id)),nw=shuf(qs.filter(q=>!rec[q.id])),old=shuf(qs.filter(q=>rec[q.id]&&!D.has(q.id))).sort((a,b)=>rec[a.id].ok-rec[b.id].ok||rec[a.id].last-rec[b.id].last);return [...shuf(d),...nw,...old].slice(0,n)}
+const okn=qs=>qs.filter(q=>rec[q.id]&&rec[q.id].ok).length,did=qs=>qs.filter(q=>rec[q.id]).length,pct=qs=>qs.length?Math.floor(okn(qs)/qs.length*100):0;
+const meter=p=>`<div class="meter"><i class="${p>=60?"p":""}" style="width:${p}%"></i><u></u></div>`;
+const today=()=>set.days[day()]||0;
+function examInfo(){const e=EXAMS[set.exam];if(e)return e;return set.exam==="own"&&set.date?{n:"試験",d:set.date,t:set.date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,"$1年$2月$3日")}:null}
+function toast(s){document.querySelectorAll(".toast").forEach(x=>x.remove());const e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=s;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
+function badge(){try{if(navigator.setAppBadge&&set.badge){const n=due().length;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}}catch(e){}}
+const view=h=>{app.innerHTML=h;fit()},on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+// 文字を少しずつ小さくして1画面におさめる。下限でも入らないときだけ、その枠の中をスクロールできるようにする
+function fit(){app.querySelectorAll('.scn').forEach(e=>{e.innerHTML='';const w=e.clientWidth,h=e.clientHeight;if(w&&h>60)e.innerHTML=scene(+e.dataset.day,Math.round(360*h/w))});app.querySelectorAll(".fit").forEach(e=>{e.classList.remove("scr");let s=19;for(;s>=12;s-=.5){e.style.fontSize=s+"px";if(e.scrollHeight<=e.clientHeight+1)return}e.classList.add("scr")})}
+addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+
+/* ---- 絵 ---- */
+const chick=(x,y,s=1,c="")=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${c}"><ellipse cx="0" cy="17" rx="12" ry="3" fill="#000" opacity=".12"/><circle r="14" fill="#FFD84D"/><circle cx="-5" cy="-3" r="1.9" fill="#33270A"/><circle cx="5" cy="-3" r="1.9" fill="#33270A"/><path d="M-3 1h6l-3 4z" fill="#F08A24"/><circle cx="-8.5" cy="2" r="2" fill="#F7A9A0"/><circle cx="8.5" cy="2" r="2" fill="#F7A9A0"/><path d="M-6-13q6-6 12 0l1 3h-14z" fill="#E4572E"/></g></g>`;
+const DAYS={hoiku:["登園","朝の会","給食","お昼寝","おやつ","降園"],ip:["出発","ひと息","お昼","休けい","おやつ","ゴール"]},DAY=[["登園",0],["朝の会",1],["給食",3],["お昼寝",5],["おやつ",7],["降園",10]];
+function scene(n,H){const flat=H<205,P=flat?[[34,.76],[92,.55],[156,.71],[214,.48],[272,.64],[326,.40]].map(([x,y])=>[x,y*H]):[[58,.80],[180,.84],[302,.74],[292,.45],[174,.50],[62,.40]].map(([x,y])=>[x,y*H]),at=DAY.reduce((a,d,i)=>n>=d[1]?i:a,0),c=n===0?0:at,p=P[c];
+  const ic=[`<path d="M-9 8v-12l9-7 9 7v12z" fill="#fff"/><path d="M-11-4L0-13 11-4" stroke="#E4572E" stroke-width="3" fill="none"/><rect x="-3" y="1" width="6" height="7" fill="#8CB8D8"/>`,`<path d="M-4 6v-14l10-2v13" stroke="#6B4FA0" stroke-width="2.5" fill="none"/><circle cx="-6" cy="6" r="3.6" fill="#6B4FA0"/><circle cx="4" cy="3.500" r="3.600" fill="#6B4FA0"/>`,`<path d="M-10-1h20q-1 10-10 10T-10-1z" fill="#D9653B"/><path d="M-9-2q3-8 9-7t9 7z" fill="#fff" stroke="#ddd"/>`,`<path d="M5 6A9 9 0 1 1 3-9 7.500 7.500 0 0 0 5 6z" fill="#F4C542"/>`,`<circle r="9" fill="#D9A15B"/><circle r="3.200" fill="#FFF6E3"/>`,`<circle r="8" fill="#FF9E57"/><path d="M0-13v3M0 10v3M-13 0h3M10 0h3M-9-9l2 2M7 7l2 2M9-9L7-7M-7 7l-2 2" stroke="#FF9E57" stroke-width="2.500"/>`];
+  return `<svg class="scene" viewBox="0 0 360 ${H}" preserveAspectRatio="none" role="img" aria-label="今日の進み具合。今は${DAYS[X.k][c]}"><rect width="360" height="${H}" fill="var(--sky)"/><circle cx="44" cy="30" r="15" fill="#FFD67A"/><g fill="var(--panel)" opacity=".85"><ellipse cx="120" cy="30" rx="24" ry="8"/><ellipse cx="136" cy="25" rx="14" ry="8"/><ellipse cx="246" cy="26" rx="20" ry="7"/></g><path d="M0 ${H*(flat?.62:.38)}q60-46 130-18t130-26 100 6V${H}H0z" fill="var(--hill)"/><path d="M${P.map(q=>q.join(" ")).join("L")}" fill="none" stroke="var(--road)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+  ${P.map((q,i)=>`<g transform="translate(${q[0]} ${q[1]}) scale(${flat?1:1.25})"><circle r="17" fill="${i<=c&&n?"var(--gold)":"var(--panel)"}"/>${ic[i]}<text y="30" text-anchor="middle" font-size="11.500" font-weight="700" fill="var(--ink)">${DAYS[X.k][i]}</text></g>`).join("")}${chick(p[0]+(c===5&&flat?-22:22),p[1]-(flat?22:28),flat?.85:1.25,"hop")}</svg>`}
+const ICON={psy:`<circle cx="20" cy="17" r="11" fill="#F6B8C4"/><path d="M20 23c-9-6-6-12-2.500-11 1.500.4 2.500 2 2.500 2s1-1.600 2.500-2C26 11 29 17 20 23z" fill="#D6496A"/>`,gen:`<path d="M8 26V14l12-8 12 8v12z" fill="#fff"/><path d="M5 15L20 4l15 11" stroke="#E4572E" stroke-width="3.500" fill="none"/><rect x="16" y="17" width="8" height="9" fill="#7DB3D6"/>`,fam:`<circle cx="13" cy="12" r="5" fill="#E9A25B"/><circle cx="27" cy="12" r="5" fill="#7A9BD6"/><circle cx="20" cy="18" r="4" fill="#FFD84D"/><path d="M6 27q7-13 14-4 7-9 14 4z" fill="#5BA87C"/>`,wel:`<path d="M20 27C3 16 8 5 15 7c3 1 5 4 5 4s2-3 5-4c7-2 12 9-5 20z" fill="#F08A24"/>`,edu:`<path d="M20 9q-7-5-14-2v17q7-3 14 2 7-5 14-2V7q-7-3-14 2z" fill="#fff" stroke="#4C78B8" stroke-width="2"/><path d="M20 9v17" stroke="#4C78B8" stroke-width="2"/>`,care:`<path d="M20 6v20" stroke="#7B5A3A" stroke-width="4"/><circle cx="20" cy="11" r="9" fill="#58A66B"/><circle cx="13" cy="15" r="5" fill="#6CBB7E"/><circle cx="27" cy="15" r="5" fill="#6CBB7E"/>`,hea:`<rect x="8" y="7" width="24" height="19" rx="4" fill="#fff"/><path d="M20 10.500v12M14 16.500h12" stroke="#D9443A" stroke-width="4.500"/>`,food:`<path d="M7 15h26q-1 12-13 12T7 15z" fill="#D9653B"/><path d="M9 14q3-9 11-8t11 8z" fill="#fff"/><circle cx="20" cy="9" r="2.500" fill="#D9443A"/>`,prac:`<path d="M14 24V8l14-3v15" stroke="#6B4FA0" stroke-width="3" fill="none"/><circle cx="11" cy="24" r="4.500" fill="#6B4FA0"/><circle cx="25" cy="21" r="4.500" fill="#6B4FA0"/>`};
+Object.assign(ICON,{biz:`<path d="M7 26h26" stroke="#56665E" stroke-width="2.5"/><rect x="9" y="17" width="5" height="9" fill="#7DB3D6"/><rect x="17.500" y="12" width="5" height="14" fill="#F0BE55"/><rect x="26" y="6" width="5" height="20" fill="#E4572E"/>`,tec:`<rect x="8" y="6" width="24" height="16" rx="2.500" fill="#fff" stroke="#4C78B8" stroke-width="2.500"/><path d="M4 26h32" stroke="#4C78B8" stroke-width="3" stroke-linecap="round"/><path d="M17 11l-4 3 4 3M23 11l4 3-4 3" stroke="#4C78B8" stroke-width="2" fill="none"/>`,sec:`<path d="M20 4l12 4v8q0 9-12 14Q8 25 8 16V8z" fill="#58A66B"/><path d="M14.500 16l4 4 7-8" stroke="#fff" stroke-width="3" fill="none"/>`});
+const pic=k=>`<svg viewBox="0 0 40 34" aria-hidden="true">${ICON[k]||""}</svg>`;
+const TH={mind:"psy",sick:"hea",food:"food",play:"prac",law:"wel"},THS={mind:"声かけ・発達・人物の話",sick:"熱・けが・感染症・アレルギー",food:"離乳食・栄養・お弁当の安全",play:"歌・工作・絵本・保育の内容",law:"手当・相談先・法律のしくみ"};
+const OKI=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="M6.500 12.500l4 4 7-8" stroke="var(--panel)" stroke-width="3" fill="none"/></svg>`,NGI=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--ng)"/><path d="M8 8l8 8M16 8l-8 8" stroke="var(--panel)" stroke-width="3"/></svg>`;
+const NAV=[["home","ホーム",`<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>`],["subj","科目",`<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/>`],["life","くらし",`<path d="M12 20C2 13 5 5 9 6c2 .5 3 2.500 3 2.500S13 6.500 15 6c4-1 7 7-3 14z"/>`],["log","記録",`<path d="M5 20V11M12 20V4M19 20v-6"/>`]];
+const nav=c=>`<nav class="nav">${NAV.filter(n=>n[0]!=="life"||Object.keys(THEME).length).map(([k,n,s])=>`<button data-n="${k}" ${k===c?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${k==="subj"?W():n}</button>`).join("")}</nav>`;
+const go={home,subj,life,log};
+function page(c,h){view(h+nav(c));app.querySelectorAll("[data-n]").forEach(b=>b.onclick=go[b.dataset.n])}
+function ring(p){const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64" role="img" aria-label="全体の進み具合 ${p}%"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--soft)" stroke-width="8"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${p>=60?"var(--ac)":"var(--gold)"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="37.500" text-anchor="middle">${p}%</text></svg>`}
+
+/* ---- 試験を選ぶ ---- */
+const W=()=>X.k==="hoiku"?"科目":"分野";
+function choose(){const cur=X&&X.k;view(`<div class="top"><h1>45 Shikaku <span class="sm">どの試験を勉強する？</span></h1></div><div class="body"><div class="list grow">${Object.entries(EXAM).map(([k,x])=>{const l=load(x.KEY,{}),q=PACK[k].QS,n=q.filter(z=>l[z.id]&&l[z.id].ok).length,p=Math.floor(n/q.length*100);return `<button class="card" data-e="${k}" ${k===cur?'aria-current="true"':""}><div><span>${x.name}</span><span>${p}%</span></div><div class="sm">${x.note}</div>${meter(p)}</button>`}).join("")}${SOON.map(([n,t])=>`<button class="card" disabled><div><span>${n}</span><span class="sm">${t}</span></div></button>`).join("")}</div><div class="sm">記録は試験ごとに、この端末の中だけに残ります。</div></div>`);
+  app.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{pick(b.dataset.e);home()})}
+/* ---- ホーム ---- */
+function home(){const A=act(),p=pct(A),d=due().length,w=wait(),n=today(),e=examInfo(),L=e?ymd(e.d)-day():null,now=new Date();
+  let ex=e?(L>0?`試験まで <b>${L}</b>日`:L>=-1?"<b>試験の日です</b>":"試験日が過ぎました"):"<b>試験日を決める</b>",ex2=e?(L<-1?"「設定」で次の試験を選べます":e.t):"「設定」で選べます";
+  if(e&&e.ap&&now<new Date(e.ap[1]))ex2=now<new Date(e.ap[0])?`受験申請は${e.at}`:`受験申請を受付中（${e.at}）`;
+  const say=n===0?"おはよう。気になるところから、1問だけでも":n<10?`今日は${n}問。${DAYS[X.k][5]}まであと${10-n}問`:`今日は${n}問。おつかれさま、${X.k==="hoiku"?"降園の時間です":"ゴールしました"}`;
+  page("home",`<div class="top"><h1>${X.title} <span class="sm">${X.sub}</span></h1><span style="white-space:nowrap"><button class="link" id="exm">試験</button> <button class="link" id="cfg">設定</button></span></div>
+  <div class="body"><button class="sum" id="sum">${ring(p)}<div><div>${ex}</div><div class="sm">${ex2}</div><div class="sm">身についた問題 ${okn(A)} / ${A.length}問</div></div></button>
+  <div class="grow scn" data-day="${n}"></div><div class="say">${say}</div>
+  <button class="big" id="${d?"rev":"go"}">${d?`今日の復習 ${d}問`:"今日の10問"}<small>${d?`まず、前にまちがえた問題から${d>10?"（10問ずつ）":""}`:"全部の"+W()+"からまぜて出します"}</small></button>
+  <div class="two">${d?`<button class="sub" id="go">今日の10問<span class="sm">全部の${W()}から</span></button>`:`<button class="sub" id="rev" ${w?"":"disabled"}>まちがい復習<span class="sm">${w?`次に備えて${w}問`:"まだありません"}</span></button>`}<button class="sub" id="pick">好きなところから<span class="sm">${X.k==="hoiku"?"科目・くらし":"分野ごと"}</span></button></div></div>`);
+  on("cfg",()=>cfg(0));on("exm",choose);on("sum",log);on("go",()=>start(mix(A,10),"今日の10問"));on("pick",subj);
+  on("rev",()=>{const D=due();start(D.length?D.slice(0,10):shuf(act().filter(q=>rec[q.id]&&rec[q.id].st>=0)).slice(0,10),"まちがい復習")})}
+
+/* ---- 科目・くらし ---- */
+function subj(){page("subj",`<div class="top"><h1>どの${W()}から進める？</h1><span class="sm">緑＝${X.line}の6割</span></div><div class="body"><div class="isl grow ${SUBJ.length<4?"one":""}">${SUBJ.map(s=>{const p=pct(QS.filter(q=>q.su===s.k));return `<button data-s="${s.k}" class="${set.off.includes(s.k)?"off":""}">${pic(s.k)}<span>${s.n}</span><span class="sm">${set.off.includes(s.k)?"免除・合格済み":p+"%"}</span><div class="meter"><i class="${p>=60?"p":""}" style="width:${p}%"></i></div></button>`}).join("")}</div></div>`);
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>sub1(b.dataset.s))}
+function sub1(k){const s=SU[k],qs=QS.filter(q=>q.su===k),as=AREAS.filter(a=>a.su===k),p=pct(qs);
+  page("subj",`<div class="top"><button class="link" id="bk">もどる</button><h1>${s.n}</h1><span class="sm">${p}%</span></div>
+  <div class="body"><div class="list grow ${as.length>5?"c2":""}">${as.map(a=>{const x=qs.filter(q=>q.a===a.k),y=pct(x);return `<button class="card" data-a="${a.k}"><div><span>${a.n}</span><span>${y}%</span></div><div class="sm">${x.length}問・${did(x)}問に挑戦</div>${meter(y)}</button>`}).join("")}</div>
+  ${s.p===50?`<div class="sm">${s.n}は50点満点。教育原理と社会的養護は、同じ回に両方6割以上で合格です。</div>`:""}
+  <div class="two"><button class="sub" id="ten">まぜて10問<span class="sm">この${W()}だけ</span></button><button class="sub" id="test">力だめし20問<span class="sm">6割で${X.line}</span></button></div></div>`);
+  on("bk",subj);on("ten",()=>start(mix(qs,10),s.n,()=>sub1(k)));on("test",()=>start(shuf(qs).slice(0,20),s.n+"の力だめし",()=>sub1(k),true));
+  app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>start(mix(qs.filter(q=>q.a===b.dataset.a),10),AR[b.dataset.a].n,()=>sub1(k)))}
+function life(){const T=QS.filter(q=>q.tip),got=T.filter(q=>rec[q.id]);
+  page("life",`<div class="top"><h1>くらしのテーマから</h1><span class="sm">気になるものからどうぞ</span></div><div class="body"><div class="list grow">${Object.entries(THEME).map(([k,n])=>{const x=QS.filter(q=>AR[q.a].th===k),y=pct(x);return `<button class="card th" data-t="${k}"><svg viewBox="0 0 40 34" aria-hidden="true">${ICON[TH[k]]}</svg><div>${n}<div class="sm">${THS[k]}</div>${meter(y)}</div><span class="sm">${y}%</span></button>`}).join("")}</div>
+  <button class="sub" id="tips">おうちで役立つひとこと帳<span class="sm">${got.length} / ${T.length}枚あつまりました</span></button></div>`);
+  on("tips",()=>tips(0));app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>start(mix(QS.filter(q=>AR[q.a].th===b.dataset.t),10),THEME[b.dataset.t],life))}
+function tips(i){const G=QS.filter(q=>q.tip&&rec[q.id]).sort((a,b)=>rec[b.id].last-rec[a.id].last);
+  if(!G.length){page("life",`<div class="top"><button class="link" id="bk">もどる</button><h1>ひとこと帳</h1><span></span></div><div class="body"><div class="grow" style="display:grid;place-content:center;text-align:center"><p>問題を解くと、子育てや毎日の生活に<br>役立つひとことが、ここにたまります。</p></div></div>`);on("bk",life);return}
+  i=(i+G.length)%G.length;const q=G[i];
+  page("life",`<div class="top"><button class="link" id="bk">もどる</button><h1>ひとこと帳</h1><span class="sm">${i+1} / ${G.length}</span></div><div class="body"><div class="fit"><span class="tag">${THEME[AR[q.a].th]}</span><span class="tag">${SU[q.su].n}</span><div class="box t" style="font-weight:700;padding:1em">${esc(q.tip)}</div><p style="font-size:.85em">${esc(q.e)}</p>${srcH(q)}</div><div class="two"><button class="sub" id="pv">前の1枚</button><button class="sub" id="nx">次の1枚</button></div></div>`);
+  on("bk",life);on("pv",()=>tips(i-1));on("nx",()=>tips(i+1))}
+
+/* ---- 記録 ---- */
+function log(){const A=act(),t=day(),wd=(new Date().getDay()+6)%7,st=t-wd-14,c=Object.keys(set.days).length;let run=0;for(let x=set.days[t]?t:t-1;set.days[x];x--)run++;
+  page("log",`<div class="top"><h1>これまでの記録</h1><span class="sm">${run>1?run+"日つづいています":`${c}日 勉強しました`}</span></div><div class="body">
+  <div class="sum">${ring(pct(A))}<div><div style="font-weight:700">身についた ${okn(A)}問 / ${A.length}問</div><div class="sm">挑戦した問題 ${did(A)}問・復習待ち ${wait()}問</div><div class="sm">最後に正解した問題を「身についた」と数えます</div></div></div>
+  <div class="rows grow">${SUBJ.map(s=>{const p=pct(QS.filter(q=>q.su===s.k));return `<div class="rr"><span>${s.n}</span>${meter(p)}<span>${set.off.includes(s.k)?"済":p+"%"}</span></div>`}).join("")}</div>
+  <div class="sm" style="flex:none">縦の線が${X.line}の6割。下は3週間のスタンプ</div>
+  <div class="cal">${Array.from({length:21},(_,i)=>{const x=st+i,d=new Date(x*864e5);return `<span class="${set.days[x]?"on":""} ${x===t?"td":""}">${d.getUTCDate()}</span>`}).join("")}</div></div>`)}
+
+/* ---- 出題 ---- */
+let Z=null;
+function start(qs,title,back,test){if(!qs.length){toast("出せる問題がありません。「設定」の科目を確かめてください");return}Z={qs,title,back:back||home,test:!!test,i:0,res:[]};ask()}
+const head=()=>`<div class="top"><button class="link" id="quit">やめる</button><span class="sm" style="text-align:right">${esc(Z.title)}　${Z.i+1} / ${Z.qs.length}</span></div><div class="bar"><i style="width:${(Z.i+(Z.done?1:0))/Z.qs.length*100}%"></i></div>`;
+const stem=q=>`<div class="q">${esc(q.s).replace("（　　）","<mark>（　　）</mark>").replace(/\n/g,"<br>")}</div>`;
+const srcH=q=>`<p class="src">${q.q&&q.q.length>12?`「${esc(q.q)}」<br>`:""}${q.k==="kako"?"":"出典："}${esc(q.src)}</p>`;
+function ask(){let q=Z.qs[Z.i];q=Z.q=q.k==="ox"?{...q,o:shuf(q.o),s:q.s.replace(/、?正しいものを○、誤ったものを×とした組み合わせを選びなさい。/,"、正しければ○、誤りなら×を選びなさい。")}:q;Z.done=false;Z.pick=[];Z.ch=q.k==="ox"?null:q.k==="kako"?q.o.map((t,i)=>({t,l:"アイウエ"[i],ok:i===q.ans})):shuf(q.o.map((t,i)=>({t,ok:i===q.ans})));draw()}
+function draw(){const q=Z.q;view(`${head()}<div class="body"><div class="fit"><span class="tag">${SU[q.su].n}</span>${q.k==="case"?'<span class="tag">事例</span>':""}${stem(q)}<div class="os">${q.k==="ox"?q.o.map((x,i)=>`<div class="ox"><span>${esc(x[0])}</span>${[1,0].map(v=>`<button data-i="${i}" data-v="${v}" aria-pressed="${Z.pick[i]===v}" aria-label="${i+1}つ目は${v?"正しい":"誤り"}">${v?"○":"×"}</button>`).join("")}</div>`).join(""):Z.ch.map((c,i)=>`<button class="o" data-c="${i}">${c.l?`<b>${c.l}</b>`:""}<span>${esc(c.t)}</span></button>`).join("")}</div></div>${q.k==="ox"?`<button class="big" id="ans" ${[0,1,2].every(i=>Z.pick[i]!==undefined)?"":"disabled"}>答える</button>`:""}</div>`);
+  on("quit",quit);app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>answer(Z.ch[+b.dataset.c].ok,+b.dataset.c));
+  app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{Z.pick[+b.dataset.i]=+b.dataset.v;app.querySelectorAll(`[data-i="${b.dataset.i}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("ans").disabled=![0,1,2].every(i=>Z.pick[i]!==undefined)});
+  on("ans",()=>answer(q.o.every((x,i)=>x[1]===Z.pick[i])))}
+function quit(){const b=Z.back;Z=null;b()}
+function answer(ok,i){if(Z.done)return;Z.done=true;Z.my=i;mark(Z.q.id,ok);Z.res.push(ok);
+  if(Z.test){const b=app.querySelector(`[data-c="${i}"]`);if(b)b.classList.add("sel");setTimeout(()=>{if(Z)next()},220);return}
+  expl(0)}
+function next(){if(Z.i===Z.qs.length-1)result();else{Z.i++;ask()}}
+const right=q=>q.k==="ox"?q.o.map(x=>`<div class="box ${Z.pick.length&&Z.pick[q.o.indexOf(x)]!==x[1]?"w":"r"}"><b>${x[1]?"○":"×"}</b> ${esc(x[0])}${x[2]?`<br><span class="src">→ ${esc(x[2])}</span>`:""}</div>`).join(""):`<div class="box r"><b class="l ok">正解</b>${q.k==="fill"?esc(q.s).replace("（　　）",`<b class="ok">【${esc(q.o[q.ans])}】</b>`):(q.k==="kako"?`<b>${"アイウエ"[q.ans]}</b>　`:"")+esc(q.o[q.ans])}</div>`;
+// 解説：1枚目＝答えと解説とひとこと、2枚目＝問題文と根拠
+function expl(pg){const q=Z.q,ok=Z.res[Z.res.length-1],last=Z.i===Z.qs.length-1;
+  view(`${head()}<div class="body"><div class="fit" aria-live="polite">${pg?`<b>問題と根拠</b>${stem(q)}${q.k!=="ox"&&!ok?`<div class="box w"><b class="l ng">あなたの答え</b>${esc(Z.ch[Z.my].t)}</div>`:""}${q.k==="ox"?"":`<div class="box r"><b class="l ok">正解</b>${esc(q.o[q.ans])}</div>`}${srcH(q)}`:
+  `<div class="v ${ok?"ok":"ng"}"><span class="pop" style="display:flex">${ok?OKI:NGI}</span>${ok?"正解！":"おしい！ 明日もう一度出します"}</div>${right(q)}<p style="font-size:.95em">${esc(q.e)}</p>${q.tip?`<div class="box t"><b class="l">おうちで役立つひとこと</b>${esc(q.tip)}</div>`:""}`}</div>
+  <div class="two" style="grid-template-columns:auto 1fr"><button class="sub" id="pg">${pg?"解説へ":"問題と根拠"}</button><button class="big" id="next">${last?"結果を見る":"次の問題"}</button></div></div>`);
+  on("quit",quit);on("pg",()=>expl(pg?0:1));on("next",next)}
+function petals(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(let i=0;i<18;i++){const e=document.createElement("i");e.className="pet";e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.9+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3600)}}
+function result(){const n=Z.res.filter(Boolean).length,t=Z.res.length,p=Math.round(n/t*100),miss=Z.qs.filter((q,i)=>!Z.res[i]),b=Z.back,need=Math.ceil(t*.6)-n,ti=Z.title,test=Z.test;Z=null;if(need<=0)petals();
+  view(`<div class="top"><h1>${esc(ti)}の結果</h1></div><div class="body"><div class="score"><b>${test?p:n}</b>${test?"点（100点満点に直した点）":` / ${t}問`}<div class="${need<=0?"ok":"ng"}" style="font-weight:800">${need<=0?X.line+"の6割に届いています":`6割まで あと${need}問`}</div></div>
+  <div class="grow scn" data-day="${today()}"></div><div class="say">${miss.length?`まちがえた${miss.length}問は、明日の復習に入りました`:"全問正解です"}</div>
+  ${miss.length?`<button class="sub" id="ms" style="flex:none">まちがえた問題の解説を見る</button>`:""}<div class="two"><button class="sub" id="bk">もどる</button><button class="big" id="more">もう10問</button></div></div>`);
+  on("bk",b);on("more",()=>start(mix(act(),10),"今日の10問"));on("ms",()=>review(miss,0,b))}
+function review(m,i,b){const q=m[i];Z={pick:[]};view(`<div class="top"><button class="link" id="bk">とじる</button><h1>まちがえた問題</h1><span class="sm">${i+1} / ${m.length}</span></div><div class="body"><div class="fit"><span class="tag">${SU[q.su].n}</span>${q.k==="fill"?"":stem(q)}${right(q)}<p style="font-size:.95em">${esc(q.e)}</p>${srcH(q)}</div><div class="two"><button class="sub" id="pv" ${i?"":"disabled"}>前へ</button><button class="big" id="nx">${i<m.length-1?"次へ":"おわる"}</button></div></div>`);Z=null;
+  on("bk",b);on("pv",()=>review(m,i-1,b));on("nx",()=>i<m.length-1?review(m,i+1,b):b())}
+
+/* ---- 設定 ---- */
+const TABS=["試験日","お知らせ","このアプリ"];
+function cfg(t){const h=[`<label class="f">受ける試験<select id="ex">${Object.entries(EXAMS).map(([k,e])=>`<option value="${k}" ${set.exam===k?"selected":""}>${e.n}（${e.t.split("（")[0]}〜）</option>`).join("")}<option value="own" ${set.exam==="own"?"selected":""}>日付を自分で入れる</option><option value="none" ${set.exam==="none"?"selected":""}>まだ決めていない</option></select></label>
+  ${set.exam==="own"?`<label class="f">試験の日<input type="date" id="dt" value="${esc(set.date)}"></label>`:""}
+  ${X.k!=="hoiku"?"":`<div><h2>勉強する科目</h2><div class="sm">免除や合格済みの科目は、押して外せます</div></div><div class="chips">${SUBJ.map(s=>`<button data-o="${s.k}" aria-pressed="${!set.off.includes(s.k)}">${s.n}</button>`).join("")}</div>`}
+  <div class="grow"></div><div class="sm">日程や申請の方法は変わることがあります。<a href="${X.site}" target="_blank" rel="noopener">公式の最新情報</a>を必ず確かめてください。</div>`,
+  `<label class="f">毎日の時刻<input type="time" id="tm" value="${esc(set.time)}"></label><button class="big" id="ics">毎日のお知らせをカレンダーに入れる</button>
+  <div class="sm">開いた画面で「すべて追加」を押すと、毎日この時刻にスマホが知らせます。時刻を変えたいときは、前の予定をカレンダーから消して入れ直してください。</div>
+  ${(()=>{const e=examInfo();return e&&ymd(e.d)>day()?`<button class="sub" id="ics2" style="flex:none">試験日${e.ap&&new Date()<new Date(e.ap[1])?"と申請の締切":""}をカレンダーに入れる</button>`:""})()}
+  <button class="sub" id="bd" style="flex:none">アイコンに復習の数を出す<span class="sm">${set.badge?"オンにしました（押すとオフ）":"ホーム画面に追加してから押してください"}</span></button><div class="sm">数が変わるのは、アプリを開いたときです。</div>`,
+  `<div class="fit">${X.about(QS.length)}<p><a href="${X.past}" target="_blank" rel="noopener">過去の試験問題（公式）</a>　<a href="https://note.com/45tools" target="_blank" rel="noopener">note</a>　<a href="${SUPPORT}" target="_blank" rel="noopener">応援する</a>　<a href="https://45tools.github.io/" target="_blank" rel="noopener">ほかのアプリ</a>　<a href="https://45tools.github.io/privacy/" target="_blank" rel="noopener">プライバシー</a></p><p class="sm">by 45 Tools　ver ${APP_VER}</p></div>
+  <div class="two"><button class="sub" id="out">記録を書き出す</button><button class="sub" id="in">記録を読み込む</button></div><div class="two"><button class="sub" id="share">友だちに教える</button><button class="sub ng" id="del">記録を消す</button></div><input type="file" id="fl" accept=".json,application/json" hidden>`][t];
+  view(`<div class="top"><button class="link" id="bk">もどる</button><h1>設定</h1><span style="width:52px"></span></div><div class="chips" style="flex:none">${TABS.map((n,i)=>`<button data-t="${i}" aria-current="${i===t}" style="text-decoration:none;opacity:1;${i===t?"background:var(--ac);color:var(--acink)":""}">${n}</button>`).join("")}</div><div class="body" style="padding-top:12px">${h}</div>`);
+  on("bk",home);app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>cfg(+b.dataset.t));const $=id=>document.getElementById(id);
+  if($("ex"))$("ex").onchange=e=>{set.exam=e.target.value;save();cfg(0)};if($("dt"))$("dt").onchange=e=>{set.date=e.target.value;save()};if($("tm"))$("tm").onchange=e=>{if(e.target.value){set.time=e.target.value;save()}};
+  app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const k=b.dataset.o;if(set.off.includes(k))set.off=set.off.filter(x=>x!==k);else if(set.off.length<SUBJ.length-1)set.off.push(k);else return toast("1科目は残してください");save();cfg(0)});
+  on("ics",()=>{const[h,m]=set.time.split(":").map(Number),s=new Date();s.setHours(h,m,0,0);if(s<new Date())s.setDate(s.getDate()+1);file(ics([ev("daily",s,X.name+"の10問（"+X.title+"）","復習と今日の10問をどうぞ","RRULE:FREQ=DAILY")]),X.app+"-daily.ics","text/calendar")});
+  on("ics2",()=>{const e=examInfo(),v=[],at=(d,h)=>new Date(d+"T"+h);v.push(ev("exam-"+e.d,at(e.d,"07:00"),X.name,"受験票と持ち物を確かめましょう。時間は受験の手引きで確認","","-P1D"));if(e.ap&&new Date()<new Date(e.ap[1])){if(new Date()<new Date(e.ap[0]))v.push(ev("apply-"+e.d,new Date(e.ap[0]),"保育士試験 受験申請の受付開始","https://www.hoyokyo.or.jp/exam/"));v.push(ev("limit-"+e.d,new Date(e.ap[1]),"保育士試験 受験申請の締切","https://www.hoyokyo.or.jp/exam/","","-P3D"))}file(ics(v),X.app+"-exam.ics","text/calendar")});
+  on("bd",async()=>{if(set.badge){set.badge=0;if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});save();return cfg(1)}if(!navigator.setAppBadge||!("Notification"in window))return toast("この開き方では使えません。ホーム画面に追加してから開いてください");try{if(await Notification.requestPermission()==="granted"){set.badge=1;save();cfg(1)}else toast("通知が許可されていません")}catch(e){toast("この端末では使えません")}});
+  on("out",()=>file(JSON.stringify({app:X.app,v:1,rec,set}),X.app+"-kiroku.json","application/json"));on("in",()=>$("fl").click());
+  if($("fl"))$("fl").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(j.app!==X.app||!j.rec||!j.set)throw 0;if(!confirm("今の記録を、読み込んだ記録に置きかえますか？"))return;rec={};for(const k in j.rec){const r=j.rec[k];if(BY[k]&&r&&["n","ok","st","due","last"].every(x=>Number.isFinite(r[x])))rec[k]={n:r.n,ok:r.ok,st:r.st,due:r.due,last:r.last}}const s=j.set;set={exam:EXAMS[s.exam]||["own","none"].includes(s.exam)?s.exam:X.def,date:/^\d{4}-\d\d-\d\d$/.test(s.date)?s.date:"",off:(Array.isArray(s.off)?s.off:[]).filter(k=>SU[k]).slice(0,SUBJ.length-1),time:/^\d\d:\d\d$/.test(s.time)?s.time:"20:30",days:{}};for(const k in s.days||{})if(/^\d+$/.test(k)&&Number.isFinite(s.days[k]))set.days[k]=s.days[k];save();toast("読み込みました");home()}catch(x){toast(X.name+"の記録ファイルではないようです")}};
+  on("share",async()=>{const d={title:X.title,text:X.name+"の無料の勉強アプリ",url:URL_};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(URL_);toast("URLをコピーしました")}}catch(e){}});
+  on("del",()=>{if(confirm("この端末の学習記録をすべて消しますか？ 元には戻せません。")){rec={};set.days={};save();home()}})}
+const p2=n=>String(n).padStart(2,"0"),lt=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`;
+function ev(id,s,ti,de,ex="",tr="PT0M"){const n=new Date().toISOString().replace(/[-:]|\.\d+/g,"");return ["BEGIN:VEVENT",`UID:${id}@45tools-${X.k}`,`DTSTAMP:${n}`,`DTSTART:${lt(s)}`,`DTEND:${lt(new Date(+s+9e5))}`,ex,`SUMMARY:${ti}`,`DESCRIPTION:${de}\\n${URL_}`,`URL:${URL_}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${ti}`,`TRIGGER:${tr}`,"END:VALARM","END:VEVENT"].filter(Boolean).join("\r\n")}
+const ics=v=>["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//45tools//45Hoiku//JA","CALSCALE:GREGORIAN",...v,"END:VCALENDAR"].join("\r\n")+"\r\n";
+function file(t,n,ty){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},30000)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(X)badge();if(!Z&&document.getElementById("go"))home()}});
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+{let c=START;if(!c)try{c=localStorage.getItem("sk_cur")}catch(e){}if(EXAM[c]){pick(c);badge();home()}else choose()}
+</script></body></html>

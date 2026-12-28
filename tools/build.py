@@ -34,16 +34,44 @@ for f in("r8","sample"):
 if len({q["id"] for q in QS})!=len(QS): NG.append("番号が重複")
 if NG: sys.exit("\n".join(NG))
 wr(R+"/packs/ip.js","PACK.ip={SUBJ:"+J([dict(k=k,n=n,p=100) for k,n in SUBJ])+",THEME:{},AREAS:"+J([dict(k=k,n=n,su=k[:3]) for k,n in AREAS])+",QS:"+J(QS)+"};\n")
+# DB・システムデザイン基礎：src/db/*.txt（@テーマ #用語 ?場面問題）。用語の4択は、用語の「一言まとめ」から作る。用語とテーマの英字名は学習記録と結び付くので公開後に変えない
+AR2=[];TM=[];Q2=[];cnt={};TG=lambda t:[dict(f="fe",s="saa",d="db")[c] for c in t]
+for f in("p1","p2"):
+    for l in rd(f"{R}/src/db/{f}.txt").strip().split("\n"):
+        c=l[1:].split("|")
+        if l[0]=="@": AR2.append(dict(k="t"+c[0],su=c[1],n=c[2],d=c[3]))
+        elif l[0]=="#": TM.append(dict(id=c[0],a=AR2[-1]["k"],n=c[1],y=c[2],t=TG(c[3]),x=c[4].split(","),b=[]))
+        elif l[0]=="?":
+            a=AR2[-1]["k"];cnt[a]=cnt.get(a,0)+1
+            if len(c)!=8: NG.append(f"db {a} 場面問題の欄の数 {l[:30]}");continue
+            Q2.append(dict(id=f"db-c-{a}-{cnt[a]}",su=AR2[-1]["su"],a=a,k="case",t=TG(c[0]),c=c[1],s=c[2],o=c[3:7],ans=0,e=c[7]))
+        else: TM[-1]["b"].append(l)
+B2={x["id"]:x for x in TM};q1=[]
+for x in TM:
+    if len(x["b"])!=3: NG.append(f"db {x['id']} 説明が3つない");continue
+    x["s"],x["m"],x["w"]=x.pop("b");d=x.pop("x")
+    if x["n"] in x["s"]: NG.append(f"db {x['id']} 答えが問題文に出ている")
+    if len(set(d))!=3 or x["id"] in d or any(k not in B2 or B2[k]["a"]!=x["a"] for k in d): NG.append(f"db {x['id']} まちがいの選択肢 {d}");continue
+    for k,n in(("s",48),("m",60),("w",80)):
+        if len(x[k])>n: NG.append(f"db {x['id']} {k} が長い {len(x[k])}")
+    q1.append(dict(id="db-t-"+x["id"],su="p"+x["a"][1],a=x["a"],k="term",t=x["t"],c=x["id"],s=f"次の説明に合う用語は？\n「{x['s']}」",o=[x["n"]]+[B2[k]["n"] for k in d],ans=0,e="たとえると… "+x["m"]))
+if len(B2)!=len(TM): NG.append("db 用語の名前が重複")
+for q in Q2:
+    if q["c"] not in B2 or B2[q["c"]]["a"]!=q["a"]: NG.append(q["id"]+" 用語 "+q["c"])
+    if len(set(q["o"]))!=4 or not q["t"]: NG.append(q["id"]+" 選択肢")
+Q2=q1+Q2
+if NG: sys.exit("\n".join(NG))
+wr(R+"/packs/db.js","PACK.db={SUBJ:"+J([dict(k="p1",n="実務DB基礎",p=100),dict(k="p2",n="大規模システム設計",p=100)])+",THEME:{},AREAS:"+J(AR2)+",TERMS:"+J(TM)+",QS:"+J(Q2)+"};\n")
 h=rd(H+"/questions.js");nm=re.findall(r"^const (\w+)=",h,flags=re.M);assert nm==["SUBJ","THEME","AREAS","QS"],nm
 wr(R+"/packs/hoiku.js","PACK.hoiku=(()=>{\n"+h+"return{SUBJ,THEME,AREAS,QS}})();\n")
 html=rd(R+"/index.html");ver=re.search(r'APP_VER="([^"]+)"',html)[1];sw=rd(H+"/sw.js")
-ICO=["icon-180.png","icon-192.png","icon-512.png"];FILES=["./","index.html","packs/hoiku.js","packs/ip.js","manifest.json"]+ICO
+ICO=["icon-180.png","icon-192.png","icon-512.png"];FILES=["./","index.html","packs/hoiku.js","packs/ip.js","packs/db.js","manifest.json"]+ICO
 def out(d,start,name,short,title):
     D=f"{R}/dist/{d}";shutil.rmtree(D,ignore_errors=True)
     t=html.replace('data-start=""',f'data-start="{start}"').replace("tools.github.io/shikaku/",f"tools.github.io/{d}/");t=re.sub(r"<title>.*?</title>",f"<title>{title}</title>",t);
     if d=="hoiku": t=t.replace(re.search(r"<meta name=.description.*?>",t)[0],re.search(r"<meta name=.description.*?>",rd(H+"/index.html"))[0]).replace('content="45 Shikaku｜資格試験の勉強アプリ"','content="45 Hoiku｜保育士試験（筆記）の勉強アプリ"').replace('web-app-title" content="45 Shikaku"','web-app-title" content="45 Hoiku"')
     wr(D+"/index.html",t)
-    for p in("hoiku","ip"): wr(f"{D}/packs/{p}.js",rd(f"{R}/packs/{p}.js"))
+    for p in("hoiku","ip","db"): wr(f"{D}/packs/{p}.js",rd(f"{R}/packs/{p}.js"))
     for i in ICO: shutil.copy(f"{H}/{i}",f"{D}/{i}")
     m=json.loads(rd(H+"/manifest.json"));m["name"],m["short_name"]=name,short;wr(D+"/manifest.json",json.dumps(m,ensure_ascii=False,indent=1))
     s=re.sub(r'const C="[^"]+"',f'const C="{d}-{ver}"',sw);s=re.sub(r"const FILES=\[.*?\]","const FILES="+J(FILES),s).replace('startsWith("hoiku-")',f'startsWith("{d}-")')
@@ -53,3 +81,4 @@ def out(d,start,name,short,title):
 out("shikaku","","45 Shikaku 資格試験の勉強","45 Shikaku","45 Shikaku｜資格試験の勉強アプリ・無料")
 out("hoiku","hoiku","45 Hoiku 保育士試験の勉強","45 Hoiku","45 Hoiku｜保育士試験（筆記）の勉強アプリ・無料")
 print("OK",ver,"IT",len(QS),{n:sum(q["su"]==k for q in QS) for k,n in SUBJ})
+print("DB 用語",len(TM),"クイズ",len(Q2),{t:(sum(t in x["t"] for x in TM),sum(t in q["t"] for q in Q2)) for t in("fe","saa","db")})

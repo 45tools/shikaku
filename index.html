@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="資格試験の無料の勉強アプリ。保育士試験（筆記）とITパスポート。広告なし・登録なし。">
+<meta name="description" content="資格試験の無料の勉強アプリ。保育士試験（筆記）・ITパスポート・DBとシステムデザインの基礎。広告なし・登録なし。">
 <meta property="og:title" content="45 Shikaku｜資格試験の勉強アプリ">
 <meta property="og:description" content="1画面1問、スクロールなし。子育てに役立つひとことつき。無料・広告なし・登録なし。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://45tools.github.io/shikaku/"><meta property="og:image" content="https://45tools.github.io/shikaku/icon-512.png">
@@ -83,13 +83,22 @@ a{color:var(--ac);display:inline-block}p{margin:.4em 0}
 .isl.one{grid-template-columns:1fr}
 .isl.one button{font-size:16px}
 .o b{flex:none;color:var(--ac)}
+/* DBコース */
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;flex:none}.tabs button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font-size:12.5px;font-weight:700;padding:2px;line-height:1.25}.tabs [aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--acink)}
+.now{flex:none;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:9px 13px}.now b{display:block;font-size:17px;line-height:1.35}
+.path{display:flex;gap:3px;margin-top:8px;align-items:center}.path i{flex:1;height:9px;border-radius:9px;background:var(--soft);position:relative;overflow:hidden}.path i u{position:absolute;inset:0 auto 0 0;background:var(--ac)}.path i.cur{outline:2px solid var(--gold);outline-offset:1px}.path s{width:7px;flex:none}
+.st{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;width:100%;min-height:0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:3px 11px;overflow:hidden}.st>i{width:28px;height:28px;border-radius:50%;background:var(--soft);font-style:normal;font-weight:800;font-size:13px;display:grid;place-items:center}.st.dn>i{background:var(--ac);color:var(--acink)}.st.cur{border:2px solid var(--gold)}.st b{display:block;font-size:14px;line-height:1.3}.st .meter{height:5px;margin-top:3px}.st .meter u{display:none}.st:disabled{opacity:.45}
+.tc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:.9em 1em}.tc h2{font-size:1.45em;line-height:1.3}.tc .one{font-weight:700;margin:.5em 0 .2em}.tc .p{margin-top:.8em;font-size:.92em}.tc .p b{display:block;font-size:.8em;color:var(--ac)}
+.gl{flex:1;min-height:0;overflow-y:auto;display:grid;gap:6px;align-content:start;-webkit-overflow-scrolling:touch}.gl button{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;min-height:50px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:5px 12px;font-weight:700;font-size:14.5px;line-height:1.35}.gl .sm{display:block;font-weight:500}
+.tl2{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start;overflow-y:auto}.tl2 button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700;font-size:12.5px;line-height:1.25;padding:4px 8px;text-align:left}
+.k1{color:var(--ok)}.k2{color:var(--gold)}
 </style>
 </head>
 <body><main id="app"></main>
-<script>const PACK={}</script><script src="packs/hoiku.js"></script><script src="packs/ip.js"></script>
+<script>const PACK={}</script><script src="packs/hoiku.js"></script><script src="packs/ip.js"></script><script src="packs/db.js"></script>
 <script>
 "use strict";
-const APP_VER="2026.12.27-1",URL_="https://45tools.github.io/shikaku/",SUPPORT="https://ofuse.me/45tools",START=document.documentElement.dataset.start;
+const APP_VER="2026.12.28-1",URL_="https://45tools.github.io/shikaku/",SUPPORT="https://ofuse.me/45tools",START=document.documentElement.dataset.start;
 // 試験ごとの設定。KEY・SKEY（端末の保存名）は公開後に変えない。保育士は 45 Hoiku と同じ保存名なので、記録がそのまま続く
 const EXAM={
 hoiku:{title:"45 Hoiku",sub:"保育士試験・筆記",name:"保育士試験",note:"筆記9科目・297問",KEY:"h45_rec",SKEY:"h45_set",app:"45hoiku",def:"r9a",line:"合格ライン",site:"https://www.hoyokyo.or.jp/exam/",
@@ -97,8 +106,11 @@ hoiku:{title:"45 Hoiku",sub:"保育士試験・筆記",name:"保育士試験",no
  about:n=>`<p>保育士試験の筆記9科目を、1画面1問で勉強するアプリです。${n}問入っています。無料・広告なし・登録なしで、記録はこの端末の中だけに残ります。</p><p>問題は過去問ではなく、法令や公的な指針、広く認められた学説をもとに作り、1問ずつ根拠を付けています。法令は2026年4月1日時点の内容です。問題と解説はAIを使って作り、根拠と照らし合わせています。まちがいに気づいたら、noteのコメントで教えてください。</p><p>「ひとこと」は一般的な目安です。体調やアレルギーの心配は、医師や専門機関に相談してください。</p>`,past:"https://www.hoyokyo.or.jp/exam/pasttest/past-test.html"},
 ip:{title:"45 Shikaku",sub:"ITパスポート",name:"ITパスポート試験",note:"2027年4月からの新しい範囲",KEY:"ip45_rec",SKEY:"ip45_set",app:"45shikaku-ip",def:"none",line:"合格の目安",site:"https://www.ipa.go.jp/shiken/kubun/ip.html",EXAMS:{},
  about:n=>`<p>ITパスポート試験を、1画面1問で勉強するアプリです。${n}問入っています。無料・広告なし・登録なしで、記録はこの端末の中だけに残ります。</p><p>問題は、IPA（情報処理推進機構）が公表している過去問題とサンプル問題です。2027年4月からの新しい出題範囲（シラバス案 Ver.2.0.2）に合うものを選び、出典を1問ずつ書いています。解説はAIを使って独自に作ったもので、IPAの解説ではありません。まちがいに気づいたら、noteのコメントで教えてください。</p><p>合格の基準は、総合600点以上（1,000点満点）と、分野ごとの300点以上です。このアプリの％は、正解した割合の目安です。</p>`,past:"https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/questions.html"}};
+EXAM.db={title:"45 Shikaku",sub:"DB・設計",name:"DB・システムデザイン基礎",note:"用語カードとクイズ。基本情報・AWS SAA・DBスペシャリストへの準備",KEY:"db45_rec",SKEY:"db45_set",app:"45shikaku-db",def:"none",line:"目安",site:"https://www.ipa.go.jp/shiken/index.html",EXAMS:{},road:true,
+ about:n=>`<p>データベースと大きなシステムの設計を、用語ゼロから学ぶコースです。用語カード${PACK.db.TERMS.length}枚と、クイズ${n}問が入っています。無料・広告なし・登録なしで、記録はこの端末の中だけに残ります。</p><p>説明もクイズもAIを使って独自に作ったもので、過去問ではありません。分かりやすさを優先して、細かい例外は省いています。製品ごとに動きがちがうところは、公式の説明も確かめてください。まちがいに気づいたら、noteのコメントで教えてください。</p><p>資格のタグは、学ぶときの目安です。このコースだけで試験の範囲を全部は学べません。データベーススペシャリスト試験は2026年度で終わり、2027年度から新しい試験制度になります（2026年12月 IPA発表）。タグは、その分野の深い内容の目印として残しています。</p><p>AWSは、Amazon.com, Inc. またはその関連会社の商標です。このアプリは、IPAやAWSとは関係のない個人の制作です。</p>`,past:"https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html"};
 const SOON=[["危険物取扱者 甲種","準備中"],["中国語の試験","準備中"]];
-let X,KEY,SKEY,EXAMS,SUBJ,THEME,AREAS,QS,BY,AR,SU,rec,set,warned=false;
+let TERMS=[],TB={};let X,KEY,SKEY,EXAMS,SUBJ,THEME,AREAS,QS,BY,AR,SU,rec,set,warned=false;
+const CERT={fe:"基本情報",saa:"AWS SAA",db:"DBスペシャリスト"};
 const GAP=[1,3,7,14];   // まちがえた問題を次に出すまでの日数
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -107,20 +119,20 @@ const day=d=>{const t=d||new Date();return Math.round(Date.UTC(t.getFullYear(),t
 const ymd=s=>{const[y,m,d]=s.split("-").map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==="object"&&!Array.isArray(v)?v:d}catch(e){return d}};
 // 記録 {問題ID:{n:回数, ok:最後に正解したか, st:復習の段階(-1=復習なし), due:次に出す日, last}}
-function pick(k){X=EXAM[k];X.k=k;({KEY,SKEY,EXAMS}=X);({SUBJ,THEME,AREAS,QS}=PACK[k]);BY=Object.fromEntries(QS.map(q=>[q.id,q]));AR=Object.fromEntries(AREAS.map(a=>[a.k,a]));SU=Object.fromEntries(SUBJ.map(s=>[s.k,s]));
-  rec=load(KEY,{});set=Object.assign({exam:X.def,date:"",off:[],time:"20:30",days:{}},load(SKEY,{}));try{localStorage.setItem("sk_cur",k)}catch(e){}}
+function pick(k){X=EXAM[k];X.k=k;({KEY,SKEY,EXAMS}=X);({SUBJ,THEME,AREAS,QS}=PACK[k]);TERMS=PACK[k].TERMS||[];TB=Object.fromEntries(TERMS.map(x=>[x.id,x]));BY=Object.fromEntries(QS.map(q=>[q.id,q]));AR=Object.fromEntries(AREAS.map(a=>[a.k,a]));SU=Object.fromEntries(SUBJ.map(s=>[s.k,s]));
+  rec=load(KEY,{});set=Object.assign({exam:X.def,date:"",off:[],time:"20:30",days:{}},load(SKEY,{}));if(X.road){if(!CERT[set.tag])set.tag="";if(!set.cards||typeof set.cards!=="object")set.cards={}}try{localStorage.setItem("sk_cur",k)}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rec));localStorage.setItem(SKEY,JSON.stringify(set))}catch(e){if(!warned){warned=true;toast("この端末に記録を保存できません（プライベートモードなど）")}}badge()};
 function mark(id,ok){const r=rec[id]||{n:0,ok:0,st:-1,due:0},t=day();
   if(!ok){r.st=0;r.due=t+GAP[0]}
   else if(r.st>=0&&r.due<=t){r.st++;if(r.st>=GAP.length){r.st=-1;r.due=0}else r.due=t+GAP[r.st]}
   r.n++;r.ok=ok?1:0;r.last=t;rec[id]=r;set.days[t]=(set.days[t]||0)+1;save()}
-const use=q=>!set.off.includes(q.su),act=()=>QS.filter(use);
+const use=q=>!set.off.includes(q.su)&&(!X.road||hasTag(q)),act=()=>QS.filter(use);
 const due=()=>act().filter(q=>rec[q.id]&&rec[q.id].st>=0&&rec[q.id].due<=day()).sort((a,b)=>rec[a.id].due-rec[b.id].due);
 const wait=()=>act().filter(q=>rec[q.id]&&rec[q.id].st>=0).length;
 // 復習→まだの問題→前に解いた問題（古い順）
 function mix(qs,n){const D=new Set(due().map(q=>q.id)),d=qs.filter(q=>D.has(q.id)),nw=shuf(qs.filter(q=>!rec[q.id])),old=shuf(qs.filter(q=>rec[q.id]&&!D.has(q.id))).sort((a,b)=>rec[a.id].ok-rec[b.id].ok||rec[a.id].last-rec[b.id].last);return [...shuf(d),...nw,...old].slice(0,n)}
 const okn=qs=>qs.filter(q=>rec[q.id]&&rec[q.id].ok).length,did=qs=>qs.filter(q=>rec[q.id]).length,pct=qs=>qs.length?Math.floor(okn(qs)/qs.length*100):0;
-const meter=p=>`<div class="meter"><i class="${p>=60?"p":""}" style="width:${p}%"></i><u></u></div>`;
+const meter=p=>{const m=X&&X.road?80:60;return `<div class="meter"><i class="${p>=m?"p":""}" style="width:${p}%"></i><u style="left:${m}%"></u></div>`};
 const today=()=>set.days[day()]||0;
 function examInfo(){const e=EXAMS[set.exam];if(e)return e;return set.exam==="own"&&set.date?{n:"試験",d:set.date,t:set.date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,"$1年$2月$3日")}:null}
 function toast(s){document.querySelectorAll(".toast").forEach(x=>x.remove());const e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=s;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
@@ -132,7 +144,7 @@ addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.
 
 /* ---- 絵 ---- */
 const chick=(x,y,s=1,c="")=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${c}"><ellipse cx="0" cy="17" rx="12" ry="3" fill="#000" opacity=".12"/><circle r="14" fill="#FFD84D"/><circle cx="-5" cy="-3" r="1.9" fill="#33270A"/><circle cx="5" cy="-3" r="1.9" fill="#33270A"/><path d="M-3 1h6l-3 4z" fill="#F08A24"/><circle cx="-8.5" cy="2" r="2" fill="#F7A9A0"/><circle cx="8.5" cy="2" r="2" fill="#F7A9A0"/><path d="M-6-13q6-6 12 0l1 3h-14z" fill="#E4572E"/></g></g>`;
-const DAYS={hoiku:["登園","朝の会","給食","お昼寝","おやつ","降園"],ip:["出発","ひと息","お昼","休けい","おやつ","ゴール"]},DAY=[["登園",0],["朝の会",1],["給食",3],["お昼寝",5],["おやつ",7],["降園",10]];
+const DAYS={hoiku:["登園","朝の会","給食","お昼寝","おやつ","降園"],db:["出発","ひと息","お昼","休けい","おやつ","ゴール"],ip:["出発","ひと息","お昼","休けい","おやつ","ゴール"]},DAY=[["登園",0],["朝の会",1],["給食",3],["お昼寝",5],["おやつ",7],["降園",10]];
 function scene(n,H){const flat=H<205,P=flat?[[34,.76],[92,.55],[156,.71],[214,.48],[272,.64],[326,.40]].map(([x,y])=>[x,y*H]):[[58,.80],[180,.84],[302,.74],[292,.45],[174,.50],[62,.40]].map(([x,y])=>[x,y*H]),at=DAY.reduce((a,d,i)=>n>=d[1]?i:a,0),c=n===0?0:at,p=P[c];
   const ic=[`<path d="M-9 8v-12l9-7 9 7v12z" fill="#fff"/><path d="M-11-4L0-13 11-4" stroke="#E4572E" stroke-width="3" fill="none"/><rect x="-3" y="1" width="6" height="7" fill="#8CB8D8"/>`,`<path d="M-4 6v-14l10-2v13" stroke="#6B4FA0" stroke-width="2.5" fill="none"/><circle cx="-6" cy="6" r="3.6" fill="#6B4FA0"/><circle cx="4" cy="3.500" r="3.600" fill="#6B4FA0"/>`,`<path d="M-10-1h20q-1 10-10 10T-10-1z" fill="#D9653B"/><path d="M-9-2q3-8 9-7t9 7z" fill="#fff" stroke="#ddd"/>`,`<path d="M5 6A9 9 0 1 1 3-9 7.500 7.500 0 0 0 5 6z" fill="#F4C542"/>`,`<circle r="9" fill="#D9A15B"/><circle r="3.200" fill="#FFF6E3"/>`,`<circle r="8" fill="#FF9E57"/><path d="M0-13v3M0 10v3M-13 0h3M10 0h3M-9-9l2 2M7 7l2 2M9-9L7-7M-7 7l-2 2" stroke="#FF9E57" stroke-width="2.500"/>`];
   return `<svg class="scene" viewBox="0 0 360 ${H}" preserveAspectRatio="none" role="img" aria-label="今日の進み具合。今は${DAYS[X.k][c]}"><rect width="360" height="${H}" fill="var(--sky)"/><circle cx="44" cy="30" r="15" fill="#FFD67A"/><g fill="var(--panel)" opacity=".85"><ellipse cx="120" cy="30" rx="24" ry="8"/><ellipse cx="136" cy="25" rx="14" ry="8"/><ellipse cx="246" cy="26" rx="20" ry="7"/></g><path d="M0 ${H*(flat?.62:.38)}q60-46 130-18t130-26 100 6V${H}H0z" fill="var(--hill)"/><path d="M${P.map(q=>q.join(" ")).join("L")}" fill="none" stroke="var(--road)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
@@ -143,17 +155,17 @@ const pic=k=>`<svg viewBox="0 0 40 34" aria-hidden="true">${ICON[k]||""}</svg>`;
 const TH={mind:"psy",sick:"hea",food:"food",play:"prac",law:"wel"},THS={mind:"声かけ・発達・人物の話",sick:"熱・けが・感染症・アレルギー",food:"離乳食・栄養・お弁当の安全",play:"歌・工作・絵本・保育の内容",law:"手当・相談先・法律のしくみ"};
 const OKI=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="M6.500 12.500l4 4 7-8" stroke="var(--panel)" stroke-width="3" fill="none"/></svg>`,NGI=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--ng)"/><path d="M8 8l8 8M16 8l-8 8" stroke="var(--panel)" stroke-width="3"/></svg>`;
 const NAV=[["home","ホーム",`<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>`],["subj","科目",`<path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/>`],["life","くらし",`<path d="M12 20C2 13 5 5 9 6c2 .5 3 2.500 3 2.500S13 6.500 15 6c4-1 7 7-3 14z"/>`],["log","記録",`<path d="M5 20V11M12 20V4M19 20v-6"/>`]];
-const nav=c=>`<nav class="nav">${NAV.filter(n=>n[0]!=="life"||Object.keys(THEME).length).map(([k,n,s])=>`<button data-n="${k}" ${k===c?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${k==="subj"?W():n}</button>`).join("")}</nav>`;
+const nav=c=>`<nav class="nav">${NAV.map(n=>X.road&&n[0]==="life"?["life","用語",`<path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8"/>`]:n).filter(n=>n[0]!=="life"||X.road||Object.keys(THEME).length).map(([k,n,s])=>`<button data-n="${k}" ${k===c?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${k==="subj"?(X.road?"道のり":W()):n}</button>`).join("")}</nav>`;
 const go={home,subj,life,log};
 function page(c,h){view(h+nav(c));app.querySelectorAll("[data-n]").forEach(b=>b.onclick=go[b.dataset.n])}
 function ring(p){const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64" role="img" aria-label="全体の進み具合 ${p}%"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--soft)" stroke-width="8"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${p>=60?"var(--ac)":"var(--gold)"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="37.500" text-anchor="middle">${p}%</text></svg>`}
 
 /* ---- 試験を選ぶ ---- */
-const W=()=>X.k==="hoiku"?"科目":"分野";
-function choose(){const cur=X&&X.k;view(`<div class="top"><h1>45 Shikaku <span class="sm">どの試験を勉強する？</span></h1></div><div class="body"><div class="list grow">${Object.entries(EXAM).map(([k,x])=>{const l=load(x.KEY,{}),q=PACK[k].QS,n=q.filter(z=>l[z.id]&&l[z.id].ok).length,p=Math.floor(n/q.length*100);return `<button class="card" data-e="${k}" ${k===cur?'aria-current="true"':""}><div><span>${x.name}</span><span>${p}%</span></div><div class="sm">${x.note}</div>${meter(p)}</button>`}).join("")}${SOON.map(([n,t])=>`<button class="card" disabled><div><span>${n}</span><span class="sm">${t}</span></div></button>`).join("")}</div><div class="sm">記録は試験ごとに、この端末の中だけに残ります。</div></div>`);
+const W=()=>X.k==="hoiku"?"科目":X.road?"テーマ":"分野";
+function choose(){const cur=X&&X.k;view(`<div class="top"><h1>45 Shikaku <span class="sm">どの試験を勉強する？</span></h1></div><div class="body"><div class="list grow">${Object.entries(EXAM).map(([k,x])=>{const l=load(x.KEY,{}),q=PACK[k].QS,T=PACK[k].TERMS||[],cs=T.length&&load(x.SKEY,{}).cards||{},n=q.filter(z=>l[z.id]&&l[z.id].ok).length+T.filter(z=>cs[z.id]===1).length,p=Math.floor(n/(q.length+T.length)*100);return `<button class="card" data-e="${k}" ${k===cur?'aria-current="true"':""}><div><span>${x.name}</span><span>${p}%</span></div><div class="sm">${x.note}</div>${meter(p)}</button>`}).join("")}${SOON.map(([n,t])=>`<button class="card" disabled><div><span>${n}</span><span class="sm">${t}</span></div></button>`).join("")}</div><div class="sm">記録は試験ごとに、この端末の中だけに残ります。</div></div>`);
   app.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{pick(b.dataset.e);home()})}
 /* ---- ホーム ---- */
-function home(){const A=act(),p=pct(A),d=due().length,w=wait(),n=today(),e=examInfo(),L=e?ymd(e.d)-day():null,now=new Date();
+function home(){if(X.road)return homeDb();const A=act(),p=pct(A),d=due().length,w=wait(),n=today(),e=examInfo(),L=e?ymd(e.d)-day():null,now=new Date();
   let ex=e?(L>0?`試験まで <b>${L}</b>日`:L>=-1?"<b>試験の日です</b>":"試験日が過ぎました"):"<b>試験日を決める</b>",ex2=e?(L<-1?"「設定」で次の試験を選べます":e.t):"「設定」で選べます";
   if(e&&e.ap&&now<new Date(e.ap[1]))ex2=now<new Date(e.ap[0])?`受験申請は${e.at}`:`受験申請を受付中（${e.at}）`;
   const say=n===0?"おはよう。気になるところから、1問だけでも":n<10?`今日は${n}問。${DAYS[X.k][5]}まであと${10-n}問`:`今日は${n}問。おつかれさま、${X.k==="hoiku"?"降園の時間です":"ゴールしました"}`;
@@ -166,7 +178,7 @@ function home(){const A=act(),p=pct(A),d=due().length,w=wait(),n=today(),e=examI
   on("rev",()=>{const D=due();start(D.length?D.slice(0,10):shuf(act().filter(q=>rec[q.id]&&rec[q.id].st>=0)).slice(0,10),"まちがい復習")})}
 
 /* ---- 科目・くらし ---- */
-function subj(){page("subj",`<div class="top"><h1>どの${W()}から進める？</h1><span class="sm">緑＝${X.line}の6割</span></div><div class="body"><div class="isl grow ${SUBJ.length<4?"one":""}">${SUBJ.map(s=>{const p=pct(QS.filter(q=>q.su===s.k));return `<button data-s="${s.k}" class="${set.off.includes(s.k)?"off":""}">${pic(s.k)}<span>${s.n}</span><span class="sm">${set.off.includes(s.k)?"免除・合格済み":p+"%"}</span><div class="meter"><i class="${p>=60?"p":""}" style="width:${p}%"></i></div></button>`}).join("")}</div></div>`);
+function subj(){if(X.road)return road();page("subj",`<div class="top"><h1>どの${W()}から進める？</h1><span class="sm">緑＝${X.line}の6割</span></div><div class="body"><div class="isl grow ${SUBJ.length<4?"one":""}">${SUBJ.map(s=>{const p=pct(QS.filter(q=>q.su===s.k));return `<button data-s="${s.k}" class="${set.off.includes(s.k)?"off":""}">${pic(s.k)}<span>${s.n}</span><span class="sm">${set.off.includes(s.k)?"免除・合格済み":p+"%"}</span><div class="meter"><i class="${p>=60?"p":""}" style="width:${p}%"></i></div></button>`}).join("")}</div></div>`);
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>sub1(b.dataset.s))}
 function sub1(k){const s=SU[k],qs=QS.filter(q=>q.su===k),as=AREAS.filter(a=>a.su===k),p=pct(qs);
   page("subj",`<div class="top"><button class="link" id="bk">もどる</button><h1>${s.n}</h1><span class="sm">${p}%</span></div>
@@ -175,7 +187,7 @@ function sub1(k){const s=SU[k],qs=QS.filter(q=>q.su===k),as=AREAS.filter(a=>a.su
   <div class="two"><button class="sub" id="ten">まぜて10問<span class="sm">この${W()}だけ</span></button><button class="sub" id="test">力だめし20問<span class="sm">6割で${X.line}</span></button></div></div>`);
   on("bk",subj);on("ten",()=>start(mix(qs,10),s.n,()=>sub1(k)));on("test",()=>start(shuf(qs).slice(0,20),s.n+"の力だめし",()=>sub1(k),true));
   app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>start(mix(qs.filter(q=>q.a===b.dataset.a),10),AR[b.dataset.a].n,()=>sub1(k)))}
-function life(){const T=QS.filter(q=>q.tip),got=T.filter(q=>rec[q.id]);
+function life(){if(X.road)return gloss();const T=QS.filter(q=>q.tip),got=T.filter(q=>rec[q.id]);
   page("life",`<div class="top"><h1>くらしのテーマから</h1><span class="sm">気になるものからどうぞ</span></div><div class="body"><div class="list grow">${Object.entries(THEME).map(([k,n])=>{const x=QS.filter(q=>AR[q.a].th===k),y=pct(x);return `<button class="card th" data-t="${k}"><svg viewBox="0 0 40 34" aria-hidden="true">${ICON[TH[k]]}</svg><div>${n}<div class="sm">${THS[k]}</div>${meter(y)}</div><span class="sm">${y}%</span></button>`}).join("")}</div>
   <button class="sub" id="tips">おうちで役立つひとこと帳<span class="sm">${got.length} / ${T.length}枚あつまりました</span></button></div>`);
   on("tips",()=>tips(0));app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>start(mix(QS.filter(q=>AR[q.a].th===b.dataset.t),10),THEME[b.dataset.t],life))}
@@ -185,12 +197,62 @@ function tips(i){const G=QS.filter(q=>q.tip&&rec[q.id]).sort((a,b)=>rec[b.id].la
   page("life",`<div class="top"><button class="link" id="bk">もどる</button><h1>ひとこと帳</h1><span class="sm">${i+1} / ${G.length}</span></div><div class="body"><div class="fit"><span class="tag">${THEME[AR[q.a].th]}</span><span class="tag">${SU[q.su].n}</span><div class="box t" style="font-weight:700;padding:1em">${esc(q.tip)}</div><p style="font-size:.85em">${esc(q.e)}</p>${srcH(q)}</div><div class="two"><button class="sub" id="pv">前の1枚</button><button class="sub" id="nx">次の1枚</button></div></div>`);
   on("bk",life);on("pv",()=>tips(i-1));on("nx",()=>tips(i+1))}
 
+/* ---- DB・システムデザイン基礎（道のり・用語カード） ---- 用語の記録 set.cards {用語:1=理解した, 2=復習したい} */
+const hasTag=x=>!set.tag||x.t.includes(set.tag);
+const dp=(ts,qs)=>ts.length+qs.length?Math.floor((ts.filter(x=>set.cards[x.id]===1).length+okn(qs))/(ts.length+qs.length)*100):0;
+const tsOf=k=>TERMS.filter(x=>x.a===k&&hasTag(x)),qsOf=k=>QS.filter(q=>q.a===k&&hasTag(q)),apct=k=>dp(tsOf(k),qsOf(k)),aNo=a=>+a.k[2],has=a=>tsOf(a.k).length+qsOf(a.k).length>0;
+const CLEAR=80,cur=()=>AREAS.find(a=>has(a)&&apct(a.k)<CLEAR);
+const phN=su=>"Phase "+su[1];
+const tagBar=()=>`<div class="tabs" role="group" aria-label="資格でしぼる">${[["","すべて"],["fe","基本情報"],["saa","AWS SAA"],["db","DBスペ"]].map(([k,n])=>`<button data-g="${k}" aria-pressed="${set.tag===k}" ${k==="db"?'aria-label="DBスペシャリスト"':""}>${n}</button>`).join("")}</div>`;
+const onTag=f=>app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{set.tag=b.dataset.g;save();f()});
+const tagsH=x=>x.t.map(k=>`<span class="tag">${CERT[k]}</span>`).join("");
+const cardH=x=>`<div class="tc"><h2>${esc(x.n)}</h2><div class="sm">${esc(x.y)}</div><div class="one">${esc(x.s)}</div><div class="p"><b>たとえると</b>${esc(x.m)}</div><div class="p"><b>なぜ大事？</b>${esc(x.w)}</div></div>`;
+function homeDb(){const A=act(),T=TERMS.filter(hasTag),p=dp(T,A),d=due().length,n=today(),c=cur(),rv=T.filter(x=>set.cards[x.id]===2).length,left=c?tsOf(c.k).filter(x=>set.cards[x.id]!==1).length:0;
+  page("home",`<div class="top"><h1>${X.title} <span class="sm">${X.sub}</span></h1><span style="white-space:nowrap"><button class="link" id="exm">試験</button> <button class="link" id="cfg">設定</button></span></div>
+  <div class="body">${tagBar()}<button class="now" id="map"><span class="sm">${c?`いまここ・${phN(c.su)}「${SU[c.su].n}」`:"道のりの最後まで来ました"}　全体 ${p}%</span><b>${c?`${aNo(c)}　${c.n}`:"全部のテーマをクリア！"}</b><span class="sm">${c?c.d:"復習で、忘れたころにもう一度"}</span><span class="path" role="img" aria-label="全体の進み具合 ${p}%">${AREAS.map((a,i)=>`${i&&a.su!==AREAS[i-1].su?"<s></s>":""}<i class="${a===c?"cur":""}"><u style="width:${apct(a.k)}%"></u></i>`).join("")}</span></button>
+  <div class="grow scn" data-day="${n}"></div><div class="say">${n?`今日は${n}問。${n<10?`${DAYS.db[5]}まであと${10-n}問`:"ゴールしました"}`:"むずかしい言葉も、1枚ずつなら大丈夫"}</div>
+  <button class="big" id="go">${c?(left?"続きの用語カードを見る":"このテーマのクイズへ"):"今日の10問"}<small>${c?(left?`${c.n}・あと${left}枚`:`${c.n}・${qsOf(c.k).length}問`):"全部のテーマからまぜて出します"}</small></button>
+  <div class="two"><button class="sub" id="ten">まぜて10問<span class="sm">復習と新しい問題</span></button><button class="sub" id="rev" ${d||rv?"":"disabled"}>復習する<span class="sm">${d||rv?`問題${d}・用語${rv}`:"まだありません"}</span></button></div></div>`);
+  onTag(homeDb);on("cfg",()=>cfg(0));on("exm",choose);on("map",()=>road(c?c.su:"p2"));on("ten",()=>start(mix(A,10),"まぜて10問"));
+  on("go",()=>c?(left?deck(c.k):quizA(c.k)):start(mix(A,10),"今日の10問"));
+  on("rev",()=>d?start(due().slice(0,10),"まちがい復習"):cards(T.filter(x=>set.cards[x.id]===2),0,home,"復習したい用語"))}
+let RT="p1";
+function road(t){if(typeof t==="string")RT=t;const c=cur(),as=AREAS.filter(a=>a.su===RT);
+  const step=[["fe","基本情報技術者","まずはここから。用語と、表・SQL・トランザクションの基本"],["saa","AWS SAA","止まりにくく、大きくできる構成を選ぶ力"],["db","DBスペシャリスト","インデックス・ロック・分離レベルまで深く。試験は2026年度で終わり、新しい制度に変わります"]];
+  page("subj",`<div class="top"><h1>道のり</h1><span class="sm">${RT==="step"?"資格は左から順に":`8割でクリア${set.tag?"・"+CERT[set.tag]+"だけ":""}`}</span></div><div class="body"><div class="tabs">${[["p1","Phase 1<br>実務DB基礎"],["p2","Phase 2<br>大規模設計"],["step","資格の<br>ステップ"]].map(([k,n])=>`<button data-r="${k}" aria-pressed="${RT===k}">${n}</button>`).join("")}</div>
+  ${RT==="step"?`<div class="list grow">${step.map(([k,n,x],i)=>{const y=dp(TERMS.filter(z=>z.t.includes(k)),QS.filter(z=>z.t.includes(k)));return `<button class="card" data-c="${k}"><div><span>${i+1}　${n}</span><span>${y}%</span></div><div class="sm">${x}</div>${meter(y)}</button>`}).join("")}</div><div class="sm">押すと、その資格のタグが付いた用語と問題だけにしぼれます。</div>`:
+  `<div class="list grow">${as.map(a=>{const y=apct(a.k),h=has(a),dn=h&&y>=CLEAR;return `<button class="st ${dn?"dn":""} ${a===c?"cur":""}" data-a="${a.k}" ${h?"":"disabled"}><i>${dn?"✓":aNo(a)}</i><span><b>${a.n}</b><span class="meter" style="display:block"><i class="p" style="width:${y}%"></i></span></span><span class="sm">${!h?"対象なし":a===c?"いまここ":y+"%"}</span></button>`}).join("")}</div>`}</div>`);
+  app.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>road(b.dataset.r));app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>theme(b.dataset.a));
+  app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{set.tag=b.dataset.c;save();home()})}
+const mk=x=>set.cards[x.id]===1?'<span class="k1" aria-label="理解した">✓</span>':set.cards[x.id]===2?'<span class="k2" aria-label="復習したい">●</span>':"";
+function theme(k){const a=AR[k],T=tsOf(k),q=qsOf(k),y=apct(k);RT=a.su;
+  page("subj",`<div class="top"><button class="link" id="bk">もどる</button><h1>${a.n}</h1><span class="sm">${y}%</span></div><div class="body"><div class="sm" style="text-align:center">${phN(a.su)}の${aNo(a)}・${a.d}</div>${meter(y)}
+  <div class="tl2 grow">${T.map((x,i)=>`<button data-i="${i}">${mk(x)} ${esc(x.n)}</button>`).join("")}</div>
+  ${T.length?`<button class="big" id="cd">用語カードを見る<small>${T.length}枚・理解した${T.filter(x=>set.cards[x.id]===1).length}枚</small></button>`:""}<button class="sub" id="qz" style="flex:none">確認クイズ<span class="sm">${q.length}問・正解した問題${okn(q)}問</span></button></div>`);
+  on("bk",()=>road(a.su));on("cd",()=>deck(k));on("qz",()=>quizA(k));app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>cards(T,+b.dataset.i,()=>theme(k),a.n,k))}
+const quizA=k=>start(mix(qsOf(k),10),AR[k].n,()=>theme(k));
+function deck(k){const T=tsOf(k),i=T.findIndex(x=>set.cards[x.id]!==1);cards(T,Math.max(i,0),()=>theme(k),AR[k].n,k)}
+function cards(L,i,back,title,k){const x=L[i],c=set.cards[x.id],last=i===L.length-1;
+  view(`<div class="top"><button class="link" id="bk">とじる</button><span class="sm" style="text-align:right">${esc(title)}　${i+1} / ${L.length}</span></div><div class="bar"><i style="width:${(i+1)/L.length*100}%"></i></div>
+  <div class="body"><div class="fit">${tagsH(x)}${cardH(x)}</div><div class="two"><button class="sub" id="again" aria-pressed="${c===2}" ${c===2?'style="border-color:var(--gold)"':""}>復習したい${c===2?" ●":""}</button><button class="big" id="got" style="font-size:16px">理解した${c===1?" ✓":""}</button></div><div class="two"><button class="link" id="pv" ${i?"":"disabled"}>前の1枚</button><button class="link" id="nx">${last?"おわる":"とばして次へ"}</button></div></div>`);
+  const nx=()=>last?(k?deckEnd(k):back()):cards(L,i+1,back,title,k),set1=v=>{set.cards[x.id]=v;save();nx()};
+  on("bk",back);on("again",()=>set1(2));on("got",()=>set1(1));on("pv",()=>cards(L,i-1,back,title,k));on("nx",nx)}
+function deckEnd(k){const T=tsOf(k),g=T.filter(x=>set.cards[x.id]===1).length,r=T.filter(x=>set.cards[x.id]===2);
+  view(`<div class="top"><h1>${AR[k].n}</h1></div><div class="body"><div class="score"><b>${g}</b> / ${T.length}語 理解した<div class="sm">${r.length?`復習したい用語が${r.length}語あります`:"次は、クイズで確かめましょう"}</div></div><div class="grow scn" data-day="${today()}"></div>
+  <button class="big" id="qz">確認クイズへ<small>${Math.min(10,qsOf(k).length)}問</small></button><div class="two"><button class="sub" id="bk">テーマにもどる</button><button class="sub" id="rv" ${r.length?"":"disabled"}>復習したい用語</button></div></div>`);
+  on("qz",()=>quizA(k));on("bk",()=>theme(k));on("rv",()=>cards(r,0,()=>theme(k),"復習したい用語"))}
+let GF=0;
+function gloss(){const nz=s=>s.normalize("NFKC").toLowerCase(),base=TERMS.filter(hasTag),n=[base.length,...[1,2].map(v=>base.filter(x=>set.cards[x.id]===v).length)];
+  page("life",`<div class="top"><h1>用語をさがす</h1><span class="sm">${base.length}語</span></div><div class="body">${tagBar()}<input id="sr" type="search" placeholder="例：ロック、キャッシュ" aria-label="用語をさがす"><div class="tabs">${["全部","理解した","復習したい"].map((t,i)=>`<button data-f="${i}" aria-pressed="${GF===i}">${t} ${n[i]}</button>`).join("")}</div><div class="gl" id="gl"></div></div>`);
+  const sr=document.getElementById("sr"),dr=()=>{const w=nz(sr.value.trim()),L=base.filter(x=>(!GF||set.cards[x.id]===GF)&&(!w||nz(x.n+x.y+x.s).includes(w)));document.getElementById("gl").innerHTML=L.map((x,i)=>`<button data-i="${i}"><span>${esc(x.n)}<span class="sm">${esc(x.s)}</span></span>${mk(x)}</button>`).join("")||'<p class="sm" style="text-align:center">あてはまる用語がありません</p>';app.querySelectorAll("#gl [data-i]").forEach(b=>b.onclick=()=>cards(L,+b.dataset.i,gloss,"用語"))};
+  sr.oninput=dr;dr();onTag(gloss);app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{GF=+b.dataset.f;gloss()})}
+
 /* ---- 記録 ---- */
 function log(){const A=act(),t=day(),wd=(new Date().getDay()+6)%7,st=t-wd-14,c=Object.keys(set.days).length;let run=0;for(let x=set.days[t]?t:t-1;set.days[x];x--)run++;
   page("log",`<div class="top"><h1>これまでの記録</h1><span class="sm">${run>1?run+"日つづいています":`${c}日 勉強しました`}</span></div><div class="body">
-  <div class="sum">${ring(pct(A))}<div><div style="font-weight:700">身についた ${okn(A)}問 / ${A.length}問</div><div class="sm">挑戦した問題 ${did(A)}問・復習待ち ${wait()}問</div><div class="sm">最後に正解した問題を「身についた」と数えます</div></div></div>
-  <div class="rows grow">${SUBJ.map(s=>{const p=pct(QS.filter(q=>q.su===s.k));return `<div class="rr"><span>${s.n}</span>${meter(p)}<span>${set.off.includes(s.k)?"済":p+"%"}</span></div>`}).join("")}</div>
-  <div class="sm" style="flex:none">縦の線が${X.line}の6割。下は3週間のスタンプ</div>
+  <div class="sum">${ring(X.road?dp(TERMS.filter(hasTag),A):pct(A))}<div><div style="font-weight:700">${X.road?`理解した用語 ${TERMS.filter(x=>hasTag(x)&&set.cards[x.id]===1).length}語・正解 ${okn(A)}問`:`身についた ${okn(A)}問 / ${A.length}問`}</div><div class="sm">挑戦した問題 ${did(A)}問・復習待ち ${wait()}問</div><div class="sm">最後に正解した問題を「身についた」と数えます</div></div></div>
+  <div class="rows grow">${X.road?[...SUBJ.map((s,i)=>[`Phase ${i+1}`,TERMS.filter(x=>AR[x.a].su===s.k),QS.filter(q=>q.su===s.k)]),...Object.entries(CERT).map(([k,n])=>[n,TERMS.filter(x=>x.t.includes(k)),QS.filter(q=>q.t.includes(k))])].map(([n,a,b])=>`<div class="rr"><span>${n}</span>${meter(dp(a,b))}<span>${dp(a,b)}%</span></div>`).join(""):SUBJ.map(s=>{const p=pct(QS.filter(q=>q.su===s.k));return `<div class="rr"><span>${s.n}</span>${meter(p)}<span>${set.off.includes(s.k)?"済":p+"%"}</span></div>`}).join("")}</div>
+  <div class="sm" style="flex:none">縦の線が${X.road?"クリアの8割":X.line+"の6割"}。下は3週間のスタンプ</div>
   <div class="cal">${Array.from({length:21},(_,i)=>{const x=st+i,d=new Date(x*864e5);return `<span class="${set.days[x]?"on":""} ${x===t?"td":""}">${d.getUTCDate()}</span>`}).join("")}</div></div>`)}
 
 /* ---- 出題 ---- */
@@ -198,9 +260,9 @@ let Z=null;
 function start(qs,title,back,test){if(!qs.length){toast("出せる問題がありません。「設定」の科目を確かめてください");return}Z={qs,title,back:back||home,test:!!test,i:0,res:[]};ask()}
 const head=()=>`<div class="top"><button class="link" id="quit">やめる</button><span class="sm" style="text-align:right">${esc(Z.title)}　${Z.i+1} / ${Z.qs.length}</span></div><div class="bar"><i style="width:${(Z.i+(Z.done?1:0))/Z.qs.length*100}%"></i></div>`;
 const stem=q=>`<div class="q">${esc(q.s).replace("（　　）","<mark>（　　）</mark>").replace(/\n/g,"<br>")}</div>`;
-const srcH=q=>`<p class="src">${q.q&&q.q.length>12?`「${esc(q.q)}」<br>`:""}${q.k==="kako"?"":"出典："}${esc(q.src)}</p>`;
+const srcH=q=>!q.src?"":`<p class="src">${q.q&&q.q.length>12?`「${esc(q.q)}」<br>`:""}${q.k==="kako"?"":"出典："}${esc(q.src)}</p>`;
 function ask(){let q=Z.qs[Z.i];q=Z.q=q.k==="ox"?{...q,o:shuf(q.o),s:q.s.replace(/、?正しいものを○、誤ったものを×とした組み合わせを選びなさい。/,"、正しければ○、誤りなら×を選びなさい。")}:q;Z.done=false;Z.pick=[];Z.ch=q.k==="ox"?null:q.k==="kako"?q.o.map((t,i)=>({t,l:"アイウエ"[i],ok:i===q.ans})):shuf(q.o.map((t,i)=>({t,ok:i===q.ans})));draw()}
-function draw(){const q=Z.q;view(`${head()}<div class="body"><div class="fit"><span class="tag">${SU[q.su].n}</span>${q.k==="case"?'<span class="tag">事例</span>':""}${stem(q)}<div class="os">${q.k==="ox"?q.o.map((x,i)=>`<div class="ox"><span>${esc(x[0])}</span>${[1,0].map(v=>`<button data-i="${i}" data-v="${v}" aria-pressed="${Z.pick[i]===v}" aria-label="${i+1}つ目は${v?"正しい":"誤り"}">${v?"○":"×"}</button>`).join("")}</div>`).join(""):Z.ch.map((c,i)=>`<button class="o" data-c="${i}">${c.l?`<b>${c.l}</b>`:""}<span>${esc(c.t)}</span></button>`).join("")}</div></div>${q.k==="ox"?`<button class="big" id="ans" ${[0,1,2].every(i=>Z.pick[i]!==undefined)?"":"disabled"}>答える</button>`:""}</div>`);
+function draw(){const q=Z.q;view(`${head()}<div class="body"><div class="fit">${X.road?tagsH(q):`<span class="tag">${SU[q.su].n}</span>`}${q.k==="case"?`<span class="tag">${X.road?"実務の場面":"事例"}</span>`:""}${stem(q)}<div class="os">${q.k==="ox"?q.o.map((x,i)=>`<div class="ox"><span>${esc(x[0])}</span>${[1,0].map(v=>`<button data-i="${i}" data-v="${v}" aria-pressed="${Z.pick[i]===v}" aria-label="${i+1}つ目は${v?"正しい":"誤り"}">${v?"○":"×"}</button>`).join("")}</div>`).join(""):Z.ch.map((c,i)=>`<button class="o" data-c="${i}">${c.l?`<b>${c.l}</b>`:""}<span>${esc(c.t)}</span></button>`).join("")}</div></div>${q.k==="ox"?`<button class="big" id="ans" ${[0,1,2].every(i=>Z.pick[i]!==undefined)?"":"disabled"}>答える</button>`:""}</div>`);
   on("quit",quit);app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>answer(Z.ch[+b.dataset.c].ok,+b.dataset.c));
   app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{Z.pick[+b.dataset.i]=+b.dataset.v;app.querySelectorAll(`[data-i="${b.dataset.i}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("ans").disabled=![0,1,2].every(i=>Z.pick[i]!==undefined)});
   on("ans",()=>answer(q.o.every((x,i)=>x[1]===Z.pick[i])))}
@@ -212,9 +274,9 @@ function next(){if(Z.i===Z.qs.length-1)result();else{Z.i++;ask()}}
 const right=q=>q.k==="ox"?q.o.map(x=>`<div class="box ${Z.pick.length&&Z.pick[q.o.indexOf(x)]!==x[1]?"w":"r"}"><b>${x[1]?"○":"×"}</b> ${esc(x[0])}${x[2]?`<br><span class="src">→ ${esc(x[2])}</span>`:""}</div>`).join(""):`<div class="box r"><b class="l ok">正解</b>${q.k==="fill"?esc(q.s).replace("（　　）",`<b class="ok">【${esc(q.o[q.ans])}】</b>`):(q.k==="kako"?`<b>${"アイウエ"[q.ans]}</b>　`:"")+esc(q.o[q.ans])}</div>`;
 // 解説：1枚目＝答えと解説とひとこと、2枚目＝問題文と根拠
 function expl(pg){const q=Z.q,ok=Z.res[Z.res.length-1],last=Z.i===Z.qs.length-1;
-  view(`${head()}<div class="body"><div class="fit" aria-live="polite">${pg?`<b>問題と根拠</b>${stem(q)}${q.k!=="ox"&&!ok?`<div class="box w"><b class="l ng">あなたの答え</b>${esc(Z.ch[Z.my].t)}</div>`:""}${q.k==="ox"?"":`<div class="box r"><b class="l ok">正解</b>${esc(q.o[q.ans])}</div>`}${srcH(q)}`:
+  view(`${head()}<div class="body"><div class="fit" aria-live="polite">${pg?`<b>${X.road?"問題と用語カード":"問題と根拠"}</b>${stem(q)}${q.k!=="ox"&&!ok?`<div class="box w"><b class="l ng">あなたの答え</b>${esc(Z.ch[Z.my].t)}</div>`:""}${q.k==="ox"?"":`<div class="box r"><b class="l ok">正解</b>${esc(q.o[q.ans])}</div>`}${q.c?cardH(TB[q.c]):""}${srcH(q)}`:
   `<div class="v ${ok?"ok":"ng"}"><span class="pop" style="display:flex">${ok?OKI:NGI}</span>${ok?"正解！":"おしい！ 明日もう一度出します"}</div>${right(q)}<p style="font-size:.95em">${esc(q.e)}</p>${q.tip?`<div class="box t"><b class="l">おうちで役立つひとこと</b>${esc(q.tip)}</div>`:""}`}</div>
-  <div class="two" style="grid-template-columns:auto 1fr"><button class="sub" id="pg">${pg?"解説へ":"問題と根拠"}</button><button class="big" id="next">${last?"結果を見る":"次の問題"}</button></div></div>`);
+  <div class="two" style="grid-template-columns:auto 1fr"><button class="sub" id="pg">${pg?"解説へ":X.road?"用語カード":"問題と根拠"}</button><button class="big" id="next">${last?"結果を見る":"次の問題"}</button></div></div>`);
   on("quit",quit);on("pg",()=>expl(pg?0:1));on("next",next)}
 function petals(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(let i=0;i<18;i++){const e=document.createElement("i");e.className="pet";e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.9+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3600)}}
 function result(){const n=Z.res.filter(Boolean).length,t=Z.res.length,p=Math.round(n/t*100),miss=Z.qs.filter((q,i)=>!Z.res[i]),b=Z.back,need=Math.ceil(t*.6)-n,ti=Z.title,test=Z.test;Z=null;if(need<=0)petals();
@@ -227,7 +289,7 @@ function review(m,i,b){const q=m[i];Z={pick:[]};view(`<div class="top"><button c
 
 /* ---- 設定 ---- */
 const TABS=["試験日","お知らせ","このアプリ"];
-function cfg(t){const h=[`<label class="f">受ける試験<select id="ex">${Object.entries(EXAMS).map(([k,e])=>`<option value="${k}" ${set.exam===k?"selected":""}>${e.n}（${e.t.split("（")[0]}〜）</option>`).join("")}<option value="own" ${set.exam==="own"?"selected":""}>日付を自分で入れる</option><option value="none" ${set.exam==="none"?"selected":""}>まだ決めていない</option></select></label>
+function cfg(t){const h=[`<label class="f">${X.road?"目標の日（資格試験の日など）":"受ける試験"}<select id="ex">${Object.entries(EXAMS).map(([k,e])=>`<option value="${k}" ${set.exam===k?"selected":""}>${e.n}（${e.t.split("（")[0]}〜）</option>`).join("")}<option value="own" ${set.exam==="own"?"selected":""}>日付を自分で入れる</option><option value="none" ${set.exam==="none"?"selected":""}>まだ決めていない</option></select></label>
   ${set.exam==="own"?`<label class="f">試験の日<input type="date" id="dt" value="${esc(set.date)}"></label>`:""}
   ${X.k!=="hoiku"?"":`<div><h2>勉強する科目</h2><div class="sm">免除や合格済みの科目は、押して外せます</div></div><div class="chips">${SUBJ.map(s=>`<button data-o="${s.k}" aria-pressed="${!set.off.includes(s.k)}">${s.n}</button>`).join("")}</div>`}
   <div class="grow"></div><div class="sm">日程や申請の方法は変わることがあります。<a href="${X.site}" target="_blank" rel="noopener">公式の最新情報</a>を必ず確かめてください。</div>`,
@@ -245,9 +307,9 @@ function cfg(t){const h=[`<label class="f">受ける試験<select id="ex">${Obje
   on("ics2",()=>{const e=examInfo(),v=[],at=(d,h)=>new Date(d+"T"+h);v.push(ev("exam-"+e.d,at(e.d,"07:00"),X.name,"受験票と持ち物を確かめましょう。時間は受験の手引きで確認","","-P1D"));if(e.ap&&new Date()<new Date(e.ap[1])){if(new Date()<new Date(e.ap[0]))v.push(ev("apply-"+e.d,new Date(e.ap[0]),"保育士試験 受験申請の受付開始","https://www.hoyokyo.or.jp/exam/"));v.push(ev("limit-"+e.d,new Date(e.ap[1]),"保育士試験 受験申請の締切","https://www.hoyokyo.or.jp/exam/","","-P3D"))}file(ics(v),X.app+"-exam.ics","text/calendar")});
   on("bd",async()=>{if(set.badge){set.badge=0;if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});save();return cfg(1)}if(!navigator.setAppBadge||!("Notification"in window))return toast("この開き方では使えません。ホーム画面に追加してから開いてください");try{if(await Notification.requestPermission()==="granted"){set.badge=1;save();cfg(1)}else toast("通知が許可されていません")}catch(e){toast("この端末では使えません")}});
   on("out",()=>file(JSON.stringify({app:X.app,v:1,rec,set}),X.app+"-kiroku.json","application/json"));on("in",()=>$("fl").click());
-  if($("fl"))$("fl").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(j.app!==X.app||!j.rec||!j.set)throw 0;if(!confirm("今の記録を、読み込んだ記録に置きかえますか？"))return;rec={};for(const k in j.rec){const r=j.rec[k];if(BY[k]&&r&&["n","ok","st","due","last"].every(x=>Number.isFinite(r[x])))rec[k]={n:r.n,ok:r.ok,st:r.st,due:r.due,last:r.last}}const s=j.set;set={exam:EXAMS[s.exam]||["own","none"].includes(s.exam)?s.exam:X.def,date:/^\d{4}-\d\d-\d\d$/.test(s.date)?s.date:"",off:(Array.isArray(s.off)?s.off:[]).filter(k=>SU[k]).slice(0,SUBJ.length-1),time:/^\d\d:\d\d$/.test(s.time)?s.time:"20:30",days:{}};for(const k in s.days||{})if(/^\d+$/.test(k)&&Number.isFinite(s.days[k]))set.days[k]=s.days[k];save();toast("読み込みました");home()}catch(x){toast(X.name+"の記録ファイルではないようです")}};
+  if($("fl"))$("fl").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(j.app!==X.app||!j.rec||!j.set)throw 0;if(!confirm("今の記録を、読み込んだ記録に置きかえますか？"))return;rec={};for(const k in j.rec){const r=j.rec[k];if(BY[k]&&r&&["n","ok","st","due","last"].every(x=>Number.isFinite(r[x])))rec[k]={n:r.n,ok:r.ok,st:r.st,due:r.due,last:r.last}}const s=j.set;const cd={};if(X.road)for(const k in s.cards||{})if(TB[k]&&[1,2].includes(s.cards[k]))cd[k]=s.cards[k];set={...(X.road?{cards:cd,tag:CERT[s.tag]?s.tag:""}:{}),exam:EXAMS[s.exam]||["own","none"].includes(s.exam)?s.exam:X.def,date:/^\d{4}-\d\d-\d\d$/.test(s.date)?s.date:"",off:(Array.isArray(s.off)?s.off:[]).filter(k=>SU[k]).slice(0,SUBJ.length-1),time:/^\d\d:\d\d$/.test(s.time)?s.time:"20:30",days:{}};for(const k in s.days||{})if(/^\d+$/.test(k)&&Number.isFinite(s.days[k]))set.days[k]=s.days[k];save();toast("読み込みました");home()}catch(x){toast(X.name+"の記録ファイルではないようです")}};
   on("share",async()=>{const d={title:X.title,text:X.name+"の無料の勉強アプリ",url:URL_};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(URL_);toast("URLをコピーしました")}}catch(e){}});
-  on("del",()=>{if(confirm("この端末の学習記録をすべて消しますか？ 元には戻せません。")){rec={};set.days={};save();home()}})}
+  on("del",()=>{if(confirm("この端末の学習記録をすべて消しますか？ 元には戻せません。")){rec={};set.days={};if(X.road)set.cards={};save();home()}})}
 const p2=n=>String(n).padStart(2,"0"),lt=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`;
 function ev(id,s,ti,de,ex="",tr="PT0M"){const n=new Date().toISOString().replace(/[-:]|\.\d+/g,"");return ["BEGIN:VEVENT",`UID:${id}@45tools-${X.k}`,`DTSTAMP:${n}`,`DTSTART:${lt(s)}`,`DTEND:${lt(new Date(+s+9e5))}`,ex,`SUMMARY:${ti}`,`DESCRIPTION:${de}\\n${URL_}`,`URL:${URL_}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${ti}`,`TRIGGER:${tr}`,"END:VALARM","END:VEVENT"].filter(Boolean).join("\r\n")}
 const ics=v=>["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//45tools//45Hoiku//JA","CALSCALE:GREGORIAN",...v,"END:VCALENDAR"].join("\r\n")+"\r\n";

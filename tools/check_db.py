@@ -26,7 +26,7 @@ with sync_playwright() as p:
     g.click('[data-n="subj"]');shot(7);ok("1番がクリア",g.locator(".st.dn").count()==1);g.click('[data-r="p2"]');ok("Phase 2 は7テーマ",g.locator(".st").count()==7);shot(8);g.click('[data-r="step"]');shot(9);g.click('[data-c="saa"]');ok("資格で絞れる",g.evaluate("set.tag==='saa'&&act().every(q=>q.t.includes('saa'))&&act().length===71"));shot(10)
     g.click("#ten");ok("絞ったクイズは全部そのタグ",g.evaluate("Z.qs.every(q=>q.t.includes('saa'))"));g.click("#quit")
     g.click('[data-n="life"]');g.click('[data-g=""]');g.fill("#sr","ロック");ok("用語をさがせる",g.locator("#gl button").count()>=4);shot(11);g.fill("#sr","");g.click('[data-f="2"]');ok("復習したい用語だけ",g.locator("#gl button").count()==1)
-    st=g.evaluate("[localStorage.db45_rec,localStorage.db45_set]");g.reload();ok("開き直しても記録が残る",g.evaluate("[localStorage.db45_rec,localStorage.db45_set]")==st and g.evaluate("X.k==='db'&&Object.keys(set.cards).length===6"))
+    st=g.evaluate("[localStorage.db45_rec,localStorage.db45_set]");g.reload();g.evaluate("pick('db');home()");ok("開き直しても記録が残る",g.evaluate("[localStorage.db45_rec,localStorage.db45_set]")==st and g.evaluate("X.k==='db'&&Object.keys(set.cards).length===6"))
     with g.expect_download() as d: g.evaluate("cfg(2)");g.click("#out")
     f=d.value.path();g.click("#del");ok("記録を消せる",g.evaluate("Object.keys(set.cards).length+Object.keys(rec).length")==0);g.evaluate("cfg(2)");g.set_input_files("#fl",f);g.wait_for_timeout(300);ok("書き出しから戻せる",g.evaluate("Object.keys(set.cards).length===6&&okn(QS)===8"))
     ok("ほかの試験の記録に触らない",g.evaluate("localStorage.h45_rec==='{\"x\":1}'&&localStorage.ip45_rec==='{\"y\":1}'"));g.click('[data-n="log"]') if g.locator('[data-n="log"]').count() else g.evaluate("log()");shot(12)
@@ -51,7 +51,7 @@ with sync_playwright() as p:
     def tap():
         with h.expect_navigation():
             for _ in range(5): h.click("#ver")
-    tap();ok("5回タップで全部使える",h.locator("[data-e]:enabled").count()==3);h.click('[data-e="db"]');h.evaluate("set.cards.table=1;save()");h.reload();ok("次からDBコースで開く",h.evaluate("X.k==='db'&&set.cards.table===1"));SHOT and h.screenshot(path=SHOT+"/dbn3.png")
+    tap();ok("5回タップで全部使える",h.locator("[data-e]:enabled").count()==3);h.click('[data-e="db"]');h.evaluate("set.cards.table=1;save()");h.reload();ok("開き直すと一覧から",h.locator(".ap").count()==5);h.click('[data-e="db"]');ok("DBの記録が残る",h.evaluate("X.k==='db'&&set.cards.table===1"));SHOT and h.screenshot(path=SHOT+"/dbn3.png")
     h.evaluate("cfg(2)");tap();ok("もう5回でもどる",h.locator("[data-e]").count()==0);tap();h.click('[data-e="db"]') if h.locator("[data-e]").count() else None;ok("記録は残る",h.evaluate("set.cards.table")==1)
     L=g.evaluate("QS.filter(q=>q.k==='case').map(q=>q.o.map(x=>x.length))");print("  正解がいちばん長い場面問題",sum(x[0]>max(x[1:]) for x in L),"/",len(L))
     ok(f"エラーなし {err[:2]}",not err);b.close()

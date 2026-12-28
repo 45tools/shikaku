@@ -2,6 +2,7 @@
 資格試験をまとめた勉強アプリ。保育士試験（45 Hoiku と同じ中身・同じ記録）・ITパスポート・DBとシステムデザインの基礎。https://45tools.github.io/shikaku/
 - **公開日まで隠す**：`REL`（保育士・IT 2027-02-03 20:00、DB 2027-02-10 20:00）。先に使うときは、画面の下の「45tools · ver …」を5回続けてタップ（または `?full=1`）。端末の `sk_full` に残る
 - このフォルダの直下がそのまま公開される。直したら `APP_VER` を上げ、`python3 tools/build.py` で sw.js などを作り直してから push。`dist/hoiku/` は、まだ公開中の 45 Hoiku には入れていない
+- 開くといつも資格の一覧（`choose`。アイコンは `API`・色は `APC`）。まだ問題が無い資格は `SOON` に足すと「準備中」で並ぶ
 - 見た目は `data-x`（ip・db・none）で試験ごとに変える。ホームの絵は保育士 `scene`・IT `board`・DB `sysmap`
 - `python3 tools/build.py`：`dist/shikaku/` と `dist/hoiku/`（中身は同じ。/hoiku/ はいつも保育士から始まる）を書き出す。転送はしない（ホーム画面のアイコンから開いた人の記録を守るため）
 - 保存名 `h45_rec`・`h45_set`（保育士）、`ip45_rec`・`ip45_set`（IT）と問題IDは変えない

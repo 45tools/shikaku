@@ -46,8 +46,8 @@ with sync_playwright() as p:
     # 公開日と先行表示
     def at(t,n,path=""):
         c2=b.new_context(viewport={"width":390,"height":844});h=c2.new_page();h.on("pageerror",lambda e:err.append(str(e)));h.on("dialog",lambda d:d.accept());h.clock.set_fixed_time(t);h.goto(U+path);r=h.locator("[data-e]:enabled").count();ok(f"{t} に選べる試験 {r}",r==n);return h
-    h=at("2026-12-28T12:00:00+09:00",0);ok("公開前は案内だけ","2月3日 20:00 に公開します" in h.inner_text("#app"));SHOT and h.screenshot(path=SHOT+"/dbn1.png")
-    at("2027-02-03T19:59:00+09:00",0);h2=at("2027-02-03T20:00:01+09:00",2);SHOT and h2.screenshot(path=SHOT+"/dbn2.png");at("2027-02-10T19:59:00+09:00",2);at("2027-02-10T20:00:01+09:00",3)
+    h=at("2026-12-28T12:00:00+09:00",0);ok("公開前は案内だけ","1月6日 20:00 に公開します" in h.inner_text("#app"));SHOT and h.screenshot(path=SHOT+"/dbn1.png")
+    at("2027-01-06T19:59:00+09:00",0);at("2027-01-06T20:00:01+09:00",1);at("2027-02-03T19:59:00+09:00",1);h2=at("2027-02-03T20:00:01+09:00",2);SHOT and h2.screenshot(path=SHOT+"/dbn2.png");at("2027-02-10T19:59:00+09:00",2);at("2027-02-10T20:00:01+09:00",3)
     def tap():
         with h.expect_navigation():
             for _ in range(5): h.click("#ver")

@@ -113,7 +113,7 @@ a{color:var(--ac);display:inline-block}p{margin:.4em 0}
 <script>const PACK={}</script><script src="packs/hoiku.js"></script><script src="packs/ip.js"></script><script src="packs/db.js"></script>
 <script>
 "use strict";
-const APP_VER="2026.12.28-4",URL_="https://45tools.github.io/shikaku/",SUPPORT="https://ofuse.me/45tools",START=document.documentElement.dataset.start;
+const APP_VER="2026.12.31-1",URL_="https://45tools.github.io/shikaku/",SUPPORT="https://ofuse.me/45tools",START=document.documentElement.dataset.start;
 // 試験ごとの設定。KEY・SKEY（端末の保存名）は公開後に変えない。保育士は 45 Hoiku と同じ保存名なので、記録がそのまま続く
 const EXAM={
 hoiku:{title:START==="hoiku"?"45 Hoiku":"45 Shikaku",sub:"保育士試験・筆記",name:"保育士試験",note:"筆記9科目・297問",KEY:"h45_rec",SKEY:"h45_set",app:"45hoiku",def:"r9a",line:"合格ライン",site:"https://www.hoyokyo.or.jp/exam/",
@@ -125,7 +125,7 @@ EXAM.db={title:"45 Shikaku",sub:"DB・設計",name:"DB・システムデザイ�
  about:n=>`<p>データベースと大きなシステムの設計を、用語ゼロから学ぶコースです。用語カード${PACK.db.TERMS.length}枚と、クイズ${n}問が入っています。無料・広告なし・登録なしで、記録はこの端末の中だけに残ります。</p><p>説明もクイズもAIを使って独自に作ったもので、過去問ではありません。分かりやすさを優先して、細かい例外は省いています。製品ごとに動きがちがうところは、公式の説明も確かめてください。まちがいに気づいたら、noteのコメントで教えてください。</p><p>資格のタグは、IPAのシラバスとAWSの試験ガイドを見て付けた目安です。タグのない「実務の知識」もあります。このコースだけで試験の範囲を全部は学べません。データベーススペシャリスト試験は2026年度で終わり、2027年度から新しい試験制度になります（2026年12月 IPA発表）。タグは、その分野の深い内容の目印として残しています。</p><p>AWSは、Amazon.com, Inc. またはその関連会社の商標です。このアプリは、IPAやAWSとは関係のない個人の制作です。</p>`,past:"https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html"};
 const SOON=[["kiken","危険物 甲種"],["zh","中国語"]];   // 問題がまだ無いもの。一覧に「準備中」で出す
 // 公開日：その日までは「先行表示」（版の番号を5回続けてタップ、または ?full=1）のときだけ使える。/hoiku/ の保育士はいつでも使える
-const REL={hoiku:"2027-02-03T20:00:00+09:00",ip:"2027-02-03T20:00:00+09:00",db:"2027-02-10T20:00:00+09:00"};
+const REL={hoiku:"2027-01-06T20:00:00+09:00",ip:"2027-02-03T20:00:00+09:00",db:"2027-02-10T20:00:00+09:00"};
 const FULL=(()=>{try{const q=new URLSearchParams(location.search).get("full");if(q!=null)localStorage.setItem("sk_full",q==="0"?"0":"1");return localStorage.getItem("sk_full")==="1"}catch(e){return false}})();
 const isOpen=k=>FULL||START===k||Date.now()>=Date.parse(REL[k]);
 const relD=k=>{const m=REL[k].match(/-(\d+)-(\d+)T(\d+:\d+)/);return `${+m[1]}月${+m[2]}日 ${m[3]}`};
@@ -196,7 +196,7 @@ function ring(p){const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0
 /* ---- 試験を選ぶ ---- */
 const W=()=>X.k==="hoiku"?"科目":X.road?"テーマ":"分野";
 const CHI={hoiku:`<svg viewBox="0 0 52 46" aria-hidden="true">${chick(26,24,1.25)}</svg>`,ip:`<svg viewBox="0 0 52 46" aria-hidden="true"><rect x="6" y="5" width="40" height="27" rx="3" fill="#1D5FBF"/><rect x="10" y="9" width="32" height="19" fill="#fff"/><path d="M14 14h12M14 19h9" stroke="#8FB2E8" stroke-width="2.500"/><path d="M28 19l4 4 7-9" stroke="#E08A1E" stroke-width="3.500" fill="none"/><path d="M18 40h16M26 32v8" stroke="#1D5FBF" stroke-width="4"/></svg>`,db:`<svg viewBox="0 0 52 46" aria-hidden="true"><path d="M8 10v24c0 4 8 7 15 7s15-3 15-7V10" fill="#8675E0"/><ellipse cx="23" cy="10" rx="15" ry="6" fill="#C9C0F7"/><path d="M8 18c0 4 8 7 15 7s15-3 15-7M8 26c0 4 8 7 15 7s15-3 15-7" stroke="#fff" stroke-width="2" fill="none"/><circle cx="40" cy="32" r="9" fill="#F0BE55"/><path d="M36 32l3 3 5-6" stroke="#3B2A00" stroke-width="2.500" fill="none"/></svg>`};
-function notyet(){look("none");view(`<div class="top"><h1>45 Shikaku</h1></div><div class="body"><div class="grow" style="display:grid;place-content:center;text-align:center;gap:14px;justify-items:center"><div style="display:flex;gap:10px">${Object.values(CHI).map(x=>x.replace("<svg",'<svg width="64"')).join("")}</div><b style="font-size:20px">${relD("ip")} に公開します</b><div class="sm">保育士試験・ITパスポート試験の勉強アプリです。<br>${relD("db").split(" ")[0]}に「DB・システムデザイン基礎」が加わります。</div><a href="https://45tools.github.io/hoiku/">保育士試験は「45 Hoiku」で勉強できます</a></div>${verH()}</div>`)}
+function notyet(){look("none");view(`<div class="top"><h1>45 Shikaku</h1></div><div class="body"><div class="grow" style="display:grid;place-content:center;text-align:center;gap:14px;justify-items:center"><div style="display:flex;gap:10px">${Object.values(CHI).map(x=>x.replace("<svg",'<svg width="64"')).join("")}</div><b style="font-size:20px">${relD("hoiku")} に公開します</b><div class="sm">資格試験の勉強アプリです。まずは保育士試験から。<br>${relD("ip").split(" ")[0]}にITパスポート試験、<br>${relD("db").split(" ")[0]}に「DB・システムデザイン基礎」が加わります。</div><a href="https://45tools.github.io/hoiku/">保育士試験は「45 Hoiku」で勉強できます</a></div>${verH()}</div>`)}
 const APN={hoiku:"保育士",ip:"ITパスポート",db:"DB・設計"},APC={hoiku:["#6CC79A","#2F8C66","#1F6448"],ip:["#6FA5F2","#1D5FBF","#143F80"],db:["#A595F5","#5A45C4","#3B2C87"],kiken:["#FF9A76","#E4532E","#9C3216"],zh:["#5FC7C9","#17898C","#0D5C5E"]};
 const API={hoiku:chick(50,48,1.9),
 ip:`<rect x="20" y="24" width="60" height="40" rx="5" fill="#fff"/><path d="M28 36h20M28 45h14" stroke="#9DBDEB" stroke-width="4" stroke-linecap="round"/><path d="M51 46l7 7 13-17" stroke="#F0962A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 64v10M36 77h28" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,

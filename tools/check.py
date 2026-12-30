@@ -2,7 +2,7 @@
   python3 tools/check.py   （playwright が要る）"""
 import http.server,threading,os,sys,json,functools
 from playwright.sync_api import sync_playwright
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OLD=os.path.join(os.path.dirname(R),"hoiku");mode={"new":False}
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));OLD=os.path.join(os.path.dirname(R),"hoiku");mode={"new":False};OV=__import__("re").search(r'const C="hoiku-([^"]+)"',open(OLD+"/sw.js",encoding="utf-8").read())[1]
 class S(http.server.SimpleHTTPRequestHandler):
     def translate_path(s,p):
         p=p.split("?")[0].lstrip("/");d,_,f=p.partition("/");b=OLD if d=="hoiku" and not mode["new"] else f"{R}/dist/{d}";return os.path.join(b,f or "index.html")
@@ -23,7 +23,7 @@ with sync_playwright() as p:
     g.goto(U+"/hoiku/");g.wait_for_timeout(1500)
     n=g.evaluate("""()=>{QS.forEach((q,i)=>mark(q.id,i%3>0));set.exam="r9b";set.off=["edu"];save();return QS.length}""")
     before=g.evaluate("[localStorage.h45_rec,localStorage.h45_set]")
-    ok(f"今の版で{n}問に記録",len(json.loads(before[0]))==n);ok("今の版のキャッシュあり",any("12.23" in k for k in g.evaluate("caches.keys()")))
+    ok(f"今の版で{n}問に記録",len(json.loads(before[0]))==n);ok("今の版のキャッシュあり",any("hoiku-"+OV==k for k in g.evaluate("caches.keys()")))
     mode["new"]=True;g.goto(U+"/hoiku/");g.wait_for_timeout(1500)
     ok("更新後の最初の1回で新しい画面",g.evaluate("typeof PACK!=='undefined'&&X.k==='hoiku'"))
     ok("記録と設定が1文字も変わらない",g.evaluate("[localStorage.h45_rec,localStorage.h45_set]")==before)
@@ -32,8 +32,8 @@ with sync_playwright() as p:
     g.reload()
     for _ in range(12):
         g.wait_for_timeout(500);ks=g.evaluate("caches.keys()")
-        if not any("12.23" in k for k in ks): break
-    g.wait_for_timeout(1500);ks=g.evaluate("caches.keys()");ok(f"古いキャッシュが消えた {ks}",not any("12.23" in k for k in ks))
+        if not any("hoiku-"+OV==k for k in ks): break
+    g.wait_for_timeout(1500);ks=g.evaluate("caches.keys()");ok(f"古いキャッシュが消えた {ks}",not any("hoiku-"+OV==k for k in ks))
     c.set_offline(True);g.reload();g.wait_for_timeout(600);ok("電波なしでも新しい画面",g.evaluate("typeof PACK!=='undefined'&&okn(QS)>0"));c.set_offline(False)
     g.click("#exm");g.wait_for_timeout(200)
     if SHOT:g.screenshot(path=SHOT+"/1.png")
